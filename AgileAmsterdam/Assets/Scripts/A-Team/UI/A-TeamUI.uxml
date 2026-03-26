@@ -1,0 +1,7 @@
+<ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+    <Style src="project://database/Assets/Scripts/A-Team/UI/A-TeamUI.uss?fileID=7433441132597879392&amp;guid=07080cad080cbe7439ce6fe7e7b18a63&amp;type=3#A-TeamUI"/>
+    <ui:VisualElement class="hourglass" style="height: 30%; width: 30%;">
+        <ui:VisualElement name="sandTop" class="sand top"/>
+        <ui:VisualElement name="sandBottom" class="sand bottom"/>
+    </ui:VisualElement>
+</ui:UXML>
