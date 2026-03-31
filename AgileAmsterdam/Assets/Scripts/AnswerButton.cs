@@ -7,25 +7,25 @@ using TMPro;
 
 public class AnswerButton : MonoBehaviour
 {
-    private bool isCorrect;
-    [SerializeField] private TextMeshProUGUI answerText;
+    private bool _isCorrect;
+    [SerializeField] private TextMeshProUGUI _answerText;
 
     // To make it ask a new question after the first question
-    [SerializeField] private QuestionSetup questionSetup;
+    [SerializeField] private QuestionSetup _questionSetup;
 
     public void SetAnswerText(string newText)
     {
-        answerText.text = newText;
+        _answerText.text = newText;
     }
 
     public void SetIsCorrect(bool newBool)
     {
-        isCorrect = newBool;
+        _isCorrect = newBool;
     }
 
     public void OnClick()
     {
-        if(isCorrect)
+        if(_isCorrect)
         {
             Debug.Log("CORRECT ANSWER");
         }
@@ -35,10 +35,10 @@ public class AnswerButton : MonoBehaviour
         }
 
         // Get the next question if there are more in the list
-        if (questionSetup.questions.Count > 0)
+        if (_questionSetup.questions.Count > 0)
         {
             // Generate a new question
-            questionSetup.Start();
+            _questionSetup.Start();
         }
     }
 }

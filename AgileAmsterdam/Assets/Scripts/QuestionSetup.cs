@@ -9,13 +9,13 @@ public class QuestionSetup : MonoBehaviour
 {
     [SerializeField]
     public List<QuestionData> questions;
-    private QuestionData currentQuestion;
+    private QuestionData _currentQuestion;
 
     [SerializeField]
-    private TextMeshProUGUI questionText;
+    private TextMeshProUGUI _questionText;
     [SerializeField]
 
-    private AnswerButton[] answerButtons;
+    private AnswerButton[] _answerButtons;
 
     [SerializeField]
     private int correctAnswerChoice;
@@ -37,12 +37,6 @@ public class QuestionSetup : MonoBehaviour
         SetAnswerValues();
     }
 
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
-
     private void GetQuestionAssets()
     {
         // Get all of the questions from the questions folder
@@ -54,7 +48,7 @@ public class QuestionSetup : MonoBehaviour
         // Get a random value for which question to choose
         int randomQuestionIndex = Random.Range(0, questions.Count);
         //Set the question to the randon index
-        currentQuestion = questions[randomQuestionIndex];
+        _currentQuestion = questions[randomQuestionIndex];
         // Remove this question from the list so it will not be repeared (until the game is restarted)
         questions.RemoveAt(randomQuestionIndex);
     }
@@ -62,16 +56,16 @@ public class QuestionSetup : MonoBehaviour
     private void SetQuestionValues()
     {
         // Set the question text
-        questionText.text = currentQuestion.question;
+        _questionText.text = _currentQuestion.question;
     }
 
     private void SetAnswerValues()
     {
         // Randomize the answer button order
-        List<string> answers = RandomizeAnswers(new List<string>(currentQuestion.answers));
+        List<string> answers = RandomizeAnswers(new List<string>(_currentQuestion.answers));
 
         // Set up the answer buttons
-        for (int i = 0; i < answerButtons.Length; i++)
+        for (int i = 0; i < _answerButtons.Length; i++)
         {
             // Create a temporary boolean to pass to the buttons
             bool isCorrect = false;
@@ -82,8 +76,8 @@ public class QuestionSetup : MonoBehaviour
                 isCorrect = true;
             }
 
-            answerButtons[i].SetIsCorrect(isCorrect);
-            answerButtons[i].SetAnswerText(answers[i]);
+            _answerButtons[i].SetIsCorrect(isCorrect);
+            _answerButtons[i].SetAnswerText(answers[i]);
         }
     }
 
@@ -93,7 +87,7 @@ public class QuestionSetup : MonoBehaviour
 
         List<string>  newList = new List<string>();
 
-        for(int i = 0; i < answerButtons.Length; i++)
+        for(int i = 0; i < _answerButtons.Length; i++)
         {
             // Get a random number of the remaining choices
             int random = Random.Range(0, originalList.Count);
