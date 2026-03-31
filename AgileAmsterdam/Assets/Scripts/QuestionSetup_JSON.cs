@@ -17,7 +17,7 @@ public class QuestionSetupJSON : MonoBehaviour
     {
         _loader.Load();
 
-        _questions = new List<QuestionJSON>(_loader.data.questions);
+        _questions = new List<QuestionJSON>(_loader.Data.Questions);
 
         SelectNewQuestion();
         SetQuestionValues();
@@ -33,17 +33,17 @@ public class QuestionSetupJSON : MonoBehaviour
 
     private void SetQuestionValues()
     {
-        _questionText.text = _currentQuestion.question;
+        _questionText.text = _currentQuestion.Question;
     }
 
     private void SetAnswerValues()
     {
         for (int i = 0; i < _answerButtons.Length; i++)
         {
-            bool isCorrect = (i == _currentQuestion.correctAnswerIndex);
+            bool isCorrect = (i == _currentQuestion.CorrectAnswerIndex);
 
             _answerButtons[i].SetIsCorrect(isCorrect);
-            _answerButtons[i].SetAnswerText(_loader.data.answerOptions[i]);
+            _answerButtons[i].SetAnswerText(_loader.Data.AnswerOptions[i]);
         }
     }
 
