@@ -18,7 +18,7 @@ public class QuestionSetup : MonoBehaviour
     private AnswerButton[] _answerButtons;
 
     [SerializeField]
-    private int correctAnswerChoice;
+    private int _correctAnswerChoice;
 
     private void Awake()
     {
@@ -71,7 +71,7 @@ public class QuestionSetup : MonoBehaviour
             bool isCorrect = false;
 
             // If it is the correct answer, set the bool to true
-            if(i == correctAnswerChoice)
+            if(i == _correctAnswerChoice)
             {
                 isCorrect = true;
             }
@@ -95,7 +95,7 @@ public class QuestionSetup : MonoBehaviour
             // If the random number is 0, this is the correct answer, MAKE SURE THIS IS ONLY USED ONCE
             if(random == 0 && !correctAnswerChosen)
             {
-                correctAnswerChoice = i;
+                _correctAnswerChoice = i;
                 correctAnswerChosen = true;
             }
 

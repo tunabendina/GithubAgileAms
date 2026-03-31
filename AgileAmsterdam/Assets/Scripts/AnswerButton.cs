@@ -11,7 +11,7 @@ public class AnswerButton : MonoBehaviour
     [SerializeField] private TextMeshProUGUI _answerText;
 
     // To make it ask a new question after the first question
-    [SerializeField] private QuestionSetup _questionSetup;
+    [SerializeField] private QuestionSetup_JSON _questionSetup;
 
     public void SetAnswerText(string newText)
     {
@@ -34,11 +34,8 @@ public class AnswerButton : MonoBehaviour
             Debug.Log("WRONG ANSWER");
         }
 
-        // Get the next question if there are more in the list
-        if (_questionSetup.questions.Count > 0)
-        {
+
             // Generate a new question
-            _questionSetup.Start();
-        }
+            _questionSetup.NextQuestion();
     }
 }

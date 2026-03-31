@@ -490,6 +490,74 @@ MonoBehaviour:
   m_ShadowLayerMask: 1
   m_RenderingLayers: 1
   m_ShadowRenderingLayers: 1
+--- !u!1 &433800841
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 433800844}
+  - component: {fileID: 433800843}
+  - component: {fileID: 433800842}
+  m_Layer: 0
+  m_Name: QuestionSystem_JSON
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &433800842
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 433800841}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ee97de269de7eaf4dae12d33bf183ec6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::QuestionSetup_JSON
+  loader: {fileID: 433800843}
+  _questionText: {fileID: 1529567003}
+  _answerButtons:
+  - {fileID: 8426749575672411951}
+  - {fileID: 1976852113}
+  - {fileID: 1983203302}
+  - {fileID: 1892390340}
+  - {fileID: 780947565}
+--- !u!114 &433800843
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 433800841}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b7c032e4b08cd3e41a46545f06a7fccd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::QuestionLoaderJSON
+  data:
+    answerOptions: []
+    questions: []
+--- !u!4 &433800844
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 433800841}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 837.91187, y: 592.1127, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &600806290
 GameObject:
   m_ObjectHideFlags: 0
@@ -686,7 +754,7 @@ PrefabInstance:
     - target: {fileID: 659392518450131217, guid: f7aad390affc8fa47bd1a594e0b56b7c, type: 3}
       propertyPath: _questionSetup
       value: 
-      objectReference: {fileID: 1730961628}
+      objectReference: {fileID: 433800842}
     - target: {fileID: 1580067885602985013, guid: f7aad390affc8fa47bd1a594e0b56b7c, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
@@ -971,6 +1039,7 @@ GameObject:
   - component: {fileID: 1730961627}
   - component: {fileID: 1730961626}
   - component: {fileID: 1730961628}
+  - component: {fileID: 1730961629}
   m_Layer: 5
   m_Name: QuestionBox
   m_TagString: Untagged
@@ -1040,7 +1109,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1730961623}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d512800be7c64124ab8c412e40ff2fec, type: 3}
   m_Name: 
@@ -1053,7 +1122,22 @@ MonoBehaviour:
   - {fileID: 1983203302}
   - {fileID: 1892390340}
   - {fileID: 780947565}
-  correctAnswerChoice: 0
+  _correctAnswerChoice: 0
+--- !u!114 &1730961629
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1730961623}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ee97de269de7eaf4dae12d33bf183ec6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::QuestionSetup_JSON
+  loader: {fileID: 0}
+  _questionText: {fileID: 1529567003}
+  _answerButtons: []
 --- !u!1001 &1892390338
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1073,7 +1157,7 @@ PrefabInstance:
     - target: {fileID: 659392518450131217, guid: f7aad390affc8fa47bd1a594e0b56b7c, type: 3}
       propertyPath: _questionSetup
       value: 
-      objectReference: {fileID: 1730961628}
+      objectReference: {fileID: 433800842}
     - target: {fileID: 1580067885602985013, guid: f7aad390affc8fa47bd1a594e0b56b7c, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
@@ -1230,7 +1314,7 @@ PrefabInstance:
     - target: {fileID: 659392518450131217, guid: f7aad390affc8fa47bd1a594e0b56b7c, type: 3}
       propertyPath: _questionSetup
       value: 
-      objectReference: {fileID: 1730961628}
+      objectReference: {fileID: 433800842}
     - target: {fileID: 1580067885602985013, guid: f7aad390affc8fa47bd1a594e0b56b7c, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
@@ -1383,7 +1467,7 @@ PrefabInstance:
     - target: {fileID: 659392518450131217, guid: f7aad390affc8fa47bd1a594e0b56b7c, type: 3}
       propertyPath: _questionSetup
       value: 
-      objectReference: {fileID: 1730961628}
+      objectReference: {fileID: 433800842}
     - target: {fileID: 1580067885602985013, guid: f7aad390affc8fa47bd1a594e0b56b7c, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
@@ -1532,7 +1616,7 @@ PrefabInstance:
     - target: {fileID: 659392518450131217, guid: f7aad390affc8fa47bd1a594e0b56b7c, type: 3}
       propertyPath: _questionSetup
       value: 
-      objectReference: {fileID: 1730961628}
+      objectReference: {fileID: 433800842}
     - target: {fileID: 1580067885602985013, guid: f7aad390affc8fa47bd1a594e0b56b7c, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
@@ -1671,3 +1755,4 @@ SceneRoots:
   - {fileID: 832575519}
   - {fileID: 252078000}
   - {fileID: 600806293}
+  - {fileID: 433800844}
