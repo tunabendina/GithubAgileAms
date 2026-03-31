@@ -2,9 +2,9 @@ using System.Collections.Generic;
 using UnityEngine;
 using TMPro;
 
-public class QuestionSetup_JSON : MonoBehaviour
+public class QuestionSetupJSON : MonoBehaviour
 {
-    [SerializeField] private QuestionLoaderJSON loader;
+    [SerializeField] private QuestionLoaderJSON _loader;
 
     private QuestionJSON _currentQuestion;
 
@@ -15,9 +15,9 @@ public class QuestionSetup_JSON : MonoBehaviour
 
     private void Start()
     {
-        loader.Load();
+        _loader.Load();
 
-        _questions = new List<QuestionJSON>(loader.data.questions);
+        _questions = new List<QuestionJSON>(_loader.data.questions);
 
         SelectNewQuestion();
         SetQuestionValues();
@@ -43,7 +43,7 @@ public class QuestionSetup_JSON : MonoBehaviour
             bool isCorrect = (i == _currentQuestion.correctAnswerIndex);
 
             _answerButtons[i].SetIsCorrect(isCorrect);
-            _answerButtons[i].SetAnswerText(loader.data.answerOptions[i]);
+            _answerButtons[i].SetAnswerText(_loader.data.answerOptions[i]);
         }
     }
 

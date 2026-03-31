@@ -11,7 +11,7 @@ public class AnswerButton : MonoBehaviour
     [SerializeField] private TextMeshProUGUI _answerText;
 
     // To make it ask a new question after the first question
-    [SerializeField] private QuestionSetup_JSON _questionSetup;
+    [SerializeField] private QuestionSetupJSON _questionSetup;
 
     public void SetAnswerText(string newText)
     {
