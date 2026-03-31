@@ -1,5 +1,7 @@
 cqe-lint:
   image: node:20
+  tags:
+    - hva
   script:
     - node cli.js . --verbose
   rules:
