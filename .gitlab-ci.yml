@@ -1,0 +1,7 @@
+cqe-lint:
+  image: node:20
+  script:
+    - node cli.js . --verbose
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
