@@ -10,9 +10,9 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: b6e8a1888f910064689acd1e904c5bdf, type: 3}
-  m_Name: "Beheren van risico\u2019s en stimuleren van continue ve"
+  m_Name: Beheren van risico's en stimuleren van continue ve
   m_EditorClassIdentifier: Assembly-CSharp::QuestionData
-  question: "Beheren van risico\u2019s en stimuleren van continue verbeteringen."
+  question: Beheren van risico's en stimuleren van continue verbeteringen.
   answers:
   - Release Train Engineer
   - Agile coach

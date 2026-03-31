@@ -569,6 +569,28 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &623031033 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8586442009759334058, guid: f7aad390affc8fa47bd1a594e0b56b7c, type: 3}
+  m_PrefabInstance: {fileID: 1892390338}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
+--- !u!114 &772743328 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8586442009759334058, guid: f7aad390affc8fa47bd1a594e0b56b7c, type: 3}
+  m_PrefabInstance: {fileID: 1976852111}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
 --- !u!224 &780947564 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 1580067885602985013, guid: f7aad390affc8fa47bd1a594e0b56b7c, type: 3}
@@ -634,6 +656,17 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &927135322 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8586442009759334058, guid: f7aad390affc8fa47bd1a594e0b56b7c, type: 3}
+  m_PrefabInstance: {fileID: 1983203300}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
 --- !u!1001 &930156884
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -643,7 +676,15 @@ PrefabInstance:
     m_TransformParent: {fileID: 252078000}
     m_Modifications:
     - target: {fileID: 659392518450131217, guid: f7aad390affc8fa47bd1a594e0b56b7c, type: 3}
+      propertyPath: _answerText
+      value: 
+      objectReference: {fileID: 1064954536}
+    - target: {fileID: 659392518450131217, guid: f7aad390affc8fa47bd1a594e0b56b7c, type: 3}
       propertyPath: questionSetup
+      value: 
+      objectReference: {fileID: 1730961628}
+    - target: {fileID: 659392518450131217, guid: f7aad390affc8fa47bd1a594e0b56b7c, type: 3}
+      propertyPath: _questionSetup
       value: 
       objectReference: {fileID: 1730961628}
     - target: {fileID: 1580067885602985013, guid: f7aad390affc8fa47bd1a594e0b56b7c, type: 3}
@@ -759,6 +800,28 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: f7aad390affc8fa47bd1a594e0b56b7c, type: 3}
+--- !u!114 &972036139 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8586442009759334058, guid: f7aad390affc8fa47bd1a594e0b56b7c, type: 3}
+  m_PrefabInstance: {fileID: 8742358268121918947}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
+--- !u!114 &1064954536 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8586442009759334058, guid: f7aad390affc8fa47bd1a594e0b56b7c, type: 3}
+  m_PrefabInstance: {fileID: 930156884}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
 --- !u!1 &1529567001
 GameObject:
   m_ObjectHideFlags: 0
@@ -983,8 +1046,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::QuestionSetup
   questions: []
-  questionText: {fileID: 1529567003}
-  answerButtons:
+  _questionText: {fileID: 1529567003}
+  _answerButtons:
   - {fileID: 8426749575672411951}
   - {fileID: 1976852113}
   - {fileID: 1983203302}
@@ -1000,7 +1063,15 @@ PrefabInstance:
     m_TransformParent: {fileID: 252078000}
     m_Modifications:
     - target: {fileID: 659392518450131217, guid: f7aad390affc8fa47bd1a594e0b56b7c, type: 3}
+      propertyPath: _answerText
+      value: 
+      objectReference: {fileID: 623031033}
+    - target: {fileID: 659392518450131217, guid: f7aad390affc8fa47bd1a594e0b56b7c, type: 3}
       propertyPath: questionSetup
+      value: 
+      objectReference: {fileID: 1730961628}
+    - target: {fileID: 659392518450131217, guid: f7aad390affc8fa47bd1a594e0b56b7c, type: 3}
+      propertyPath: _questionSetup
       value: 
       objectReference: {fileID: 1730961628}
     - target: {fileID: 1580067885602985013, guid: f7aad390affc8fa47bd1a594e0b56b7c, type: 3}
@@ -1149,7 +1220,15 @@ PrefabInstance:
     m_TransformParent: {fileID: 252078000}
     m_Modifications:
     - target: {fileID: 659392518450131217, guid: f7aad390affc8fa47bd1a594e0b56b7c, type: 3}
+      propertyPath: _answerText
+      value: 
+      objectReference: {fileID: 772743328}
+    - target: {fileID: 659392518450131217, guid: f7aad390affc8fa47bd1a594e0b56b7c, type: 3}
       propertyPath: questionSetup
+      value: 
+      objectReference: {fileID: 1730961628}
+    - target: {fileID: 659392518450131217, guid: f7aad390affc8fa47bd1a594e0b56b7c, type: 3}
+      propertyPath: _questionSetup
       value: 
       objectReference: {fileID: 1730961628}
     - target: {fileID: 1580067885602985013, guid: f7aad390affc8fa47bd1a594e0b56b7c, type: 3}
@@ -1294,7 +1373,15 @@ PrefabInstance:
     m_TransformParent: {fileID: 252078000}
     m_Modifications:
     - target: {fileID: 659392518450131217, guid: f7aad390affc8fa47bd1a594e0b56b7c, type: 3}
+      propertyPath: _answerText
+      value: 
+      objectReference: {fileID: 927135322}
+    - target: {fileID: 659392518450131217, guid: f7aad390affc8fa47bd1a594e0b56b7c, type: 3}
       propertyPath: questionSetup
+      value: 
+      objectReference: {fileID: 1730961628}
+    - target: {fileID: 659392518450131217, guid: f7aad390affc8fa47bd1a594e0b56b7c, type: 3}
+      propertyPath: _questionSetup
       value: 
       objectReference: {fileID: 1730961628}
     - target: {fileID: 1580067885602985013, guid: f7aad390affc8fa47bd1a594e0b56b7c, type: 3}
@@ -1435,7 +1522,15 @@ PrefabInstance:
     m_TransformParent: {fileID: 252078000}
     m_Modifications:
     - target: {fileID: 659392518450131217, guid: f7aad390affc8fa47bd1a594e0b56b7c, type: 3}
+      propertyPath: _answerText
+      value: 
+      objectReference: {fileID: 972036139}
+    - target: {fileID: 659392518450131217, guid: f7aad390affc8fa47bd1a594e0b56b7c, type: 3}
       propertyPath: questionSetup
+      value: 
+      objectReference: {fileID: 1730961628}
+    - target: {fileID: 659392518450131217, guid: f7aad390affc8fa47bd1a594e0b56b7c, type: 3}
+      propertyPath: _questionSetup
       value: 
       objectReference: {fileID: 1730961628}
     - target: {fileID: 1580067885602985013, guid: f7aad390affc8fa47bd1a594e0b56b7c, type: 3}
