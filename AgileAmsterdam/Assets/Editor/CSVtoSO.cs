@@ -9,9 +9,9 @@ using System.IO;
 
 public class CVStoSO
 {
-    private static string questionsCSVPath = "/Editor/CSVs/Questions.tsv";
+    private static string questionsCSVPath = "/Editor/CSVs/Questions.csv";
     private static string questionsPath = "Assets/Resources/Questions/";
-    private static int numberOfAnswers = 4;
+    private static int numberOfAnswers = 5;
 
     [MenuItem("Utilities/Generate Questions")]
     public static void GeneratePhrases()
@@ -23,13 +23,13 @@ public class CVStoSO
         {
             string[] splitData = s.Split(';');
 
-            // QUESTION; CORRECT ANSWER; WRONG ANSWER 1; WRONG ANSWER 2; WRONG ANSWER 3
+            // QUESTION;CORRECT ANSWER;WRONG ANSWER 1;WRONG ANSWER 2;WRONG ANSWER 3; WRONG ANSWER 4
 
             QuestionData questionData = ScriptableObject.CreateInstance<QuestionData>();
             questionData.question = splitData[0]; // 1st column from csv file
 
             // Initialize the array of answers
-            questionData.answers = new string[4];
+            questionData.answers = new string[5];
 
             // Check if the folder for generating questions does not exist
             if (!Directory.Exists(questionsPath))
@@ -53,6 +53,10 @@ public class CVStoSO
             else // Does not contain an invalid character, no changes required
             {
                 questionData.name = questionData.question;
+            }
+            if (questionData.name.Length > 50)
+            {
+                questionData.name = questionData.name.Substring(0, 50);
             }
             // Save this in the questionsPathfolder to load them later by script
             AssetDatabase.CreateAsset(questionData, $"{questionsPath}/{questionData.name}.asset");

@@ -1,13 +1,40 @@
-VRAAG;CORRECT ANTWOORD;FOUT 1;FOUT 2;FOUT 3
-Wat zit er op een broodje?;Ham en Kaas;Pizza;Lepel;Water
-Wat is mijn Naam?;Yennis;Kennis;Dennis;Gennis
-Wat is 1 + 1?;2;3;4;5
-Wat is de hoofdstad van Nederland?;Amsterdam;Rotterdam;Utrecht;Den Haag
-Welke kleur heeft gras?;Groen;Blauw;Rood;Geel
-Hoeveel dagen heeft een week?;7;5;6;10
-Wat is de kleur van de lucht?;Blauw;Groen;Rood;Paars
-Wat drink je meestal 's ochtends?;Koffie;Water;Sinaasappelsap;Melk
-Wat is de uitkomst van 3 + 2?;5;4;6;7
-Welke dier blaft?;Hond;Kat;Koe;Paard
-Hoe heet de planeet waarop wij leven?;Aarde;Mars;Venus;Jupiter
-Wat gebruik je om te schrijven?;Pen;Mes;Bord;Stoel
+Organiseert en begeleidt de verschillende Scrum meetings, zoals Sprint Planning, Daily Stand-up, Sprint Review en Sprint Retrospective. Bewaakt agenda en zorgt voor productieve en tijdige uitvoering.;Scrum Master;Release Train Engineer;Agile coach;Product Owner;Scrum teamlid
+Helpt het team bij het identificeren en oplossen van belemmeringen die het werk verstoren. Zorgt dat het team ongestoord kan werken.;Scrum Master;Release Train Engineer;Agile coach;Product Owner;Scrum teamlid
+Coacht en begeleidt teamleden en de Product Owner in het toepassen van Scrum en Agile waarden. Bevordert zowel persoonlijke als procesmatige ontwikkeling binnen het team.;Scrum Master;Release Train Engineer;Agile coach;Product Owner;Scrum teamlid
+Houdt toezicht dat het team het Scrum raamwerk correct toepast en dat de Scrum regels worden nageleefd. Adviseert team en organisatie over het gebruik van Scrum.;Scrum Master;Release Train Engineer;Agile coach;Product Owner;Scrum teamlid
+Helpt deProduct Owner bij het beheren, prioriteren en duidelijk communiceren van de Product Backlog en het productdoel.;Scrum Master;Release Train Engineer;Agile coach;Product Owner;Scrum teamlid
+Bevordert dat het team zichzelf organiseert en verantwoordelijkheid neemt voor het geleverde werk en de kwaliteit.;Scrum Master;Release Train Engineer;Agile coach;Product Owner;Scrum teamlid
+Draagt de waarde van Scrum uit binnen de organisatie en stimuleert bredere adoptie van agile werken.;Scrum Master;Release Train Engineer;Agile coach;Product Owner;Scrum teamlid
+Voert analyses uit, bijvoorbeeld via burndown charts, en zorgt dat voortgang inzichtelijk is.;Scrum Master;Release Train Engineer;Agile coach;Product Owner;Scrum teamlid
+Coördineren en optimaliseren van Agile Release Trains (ART) binnen organisaties.;Release Train Engineer;Agile coach;Product Owner;Scrum teamlid;Scrum Master
+Faciliteren van ART-processen en evenementen zoals PI-planning, ART Sync en Inspect & Adapt workshops.;Release Train Engineer;Agile coach;Product Owner;Scrum teamlid;Scrum Master
+Fungeren als dienend leider en coach voor meerdere agile teams binnen de train.;Release Train Engineer;Agile coach;Product Owner;Scrum teamlid;Scrum Master
+Identificeren en wegnemen van obstakels die de voortgang van teams kunnen belemmeren.;Release Train Engineer;Agile coach;Product Owner;Scrum teamlid; Scrum Masters
+Zorgen voor effectieve communicatie en transparantie tussen teams, stakeholders en management.;Release Train Engineer;Agile coach;Product Owner;Scrum teamlid;Scrum Master
+Bewaken en rapporteren van de voortgang van projecten aan het hogere management.;Release Train Engineer;Agile coach;Product Owner;Scrum teamlid;Scrum Master
+Beheren van risico’s en stimuleren van continue verbeteringen.;Release Train Engineer;Agile coach;Product Owner;Scrum teamlid;Scrum Master
+Verhogen van de Agile volwassenheid van teams door training, coaching en delen van best practices.;Release Train Engineer;Agile coach;Product Owner;Scrum teamlid;Scrum Master
+Bevorderen van een agile mindset en cultuur binnen teams en de hele organisatie.;Agile coach;Release Train Engineer;Product Owner;Scrum teamlid;Scrum Master
+Coachen en begeleiden van teams en individuen bij het toepassen van agile principes en praktijken.;Agile coach;Release Train Engineer;Product Owner;Scrum teamlid;Scrum Master
+Geven van trainingen, workshops en coachingsessies om agile transformatie te ondersteunen.;Agile coach;Release Train Engineer;Product Owner;Scrum teamlid;Scrum Master
+Faciliteren van zelforganisatie binnen teams en helpen conflicten op te lossen.;Agile coach;Release Train Engineer;Product Owner;Scrum teamlid;Scrum Master
+Samenwerken met verschillende teams en op verschillende organisatieniveaus om agile werken te stimuleren.;Agile coach;Release Train Engineer;Product Owner;Scrum teamlid;Scrum Master
+Coachen van senior management om agile werkwijzen op alle niveaus geïmplementeerd te krijgen.;Agile coach;Release Train Engineer;Product Owner;Scrum teamlid;Scrum Master
+Analyseren van bestaande processen en systemen en verbeteren van de infrastructuur om efficiënter te werken.;Agile coach;Release Train Engineer;Product Owner;Scrum teamlid;Scrum Master
+Leiden van een cultuur van permanente verbetering door het formuleren van doelen en verantwoordelijkheden.;Agile coach;Release Train Engineer;Product Owner;Scrum teamlid;Scrum Master
+Verantwoordelijk voor het maximaliseren van de waarde van het product voor de klant en de organisatie.;Product Owner;Release Train Engineer;Agile coach;Scrum teamlid;Scrum Master
+Opstellen, onderhouden en prioriteren van de Product Backlog, die als leidraad dient voor het ontwikkelteam.;Product Owner;Release Train Engineer;Agile coach;Scrum teamlid;Scrum Master
+Vertalen van de wensen en behoeften van stakeholders naar duidelijke product-eisen en backlog-items.;Product Owner;Release Train Engineer;Agile coach;Scrum teamlid;Scrum Master
+Beheren en afbakenen van de productvisie en zorgen dat deze gedeeld en begrepen wordt binnen het team en de organisatie.;Product Owner;Release Train Engineer;Agile coach;Scrum teamlid;Scrum Master
+Dagelijks beslissingen nemen over prioriteiten en welke items als eerste ontwikkeld moeten worden.;Product Owner;Release Train Engineer;Agile coach;Scrum teamlid;Scrum Master
+Samenwerken met stakeholders en het development team om afstemming en communicatie te waarborgen.;Product Owner;Release Train Engineer;Agile coach;Scrum teamlid;Scrum Master
+Vastleggen en bewaken van acceptatiecriteria voor het product.;Product Owner;Release Train Engineer;Agile coach;Scrum teamlid;Scrum Master
+Vertegenwoordigen van het klantbelang en zorgen dat gebruikers- en marktbehoeften goed worden meegenomen.;Product Owner;Release Train Engineer;Agile coach;Scrum teamlid;Scrum Master
+Samen verantwoordelijk voor het opleveren van het werk dat tijdens een sprint is geselecteerd.;Scrum teamlid;Release Train Engineer;Agile coach;Product Owner;Scrum Master
+Zorgen dat het product voldoet aan de wensen van de klant.;Scrum teamlid;Release Train Engineer;Agile coach;Product Owner;Scrum Master
+Binnen de sprint het werk afmaken volgens de afgesproken doelen.;Scrum teamlid;Release Train Engineer;Agile coach;Product Owner;Scrum Master
+Het team bepaalt zelf hoe het werk wordt uitgevoerd, zonder aanwijzingen van buitenaf, ook niet van de Scrum Master.;Scrum teamlid;Release Train Engineer;Agile coach;Product Owner;Scrum Master
+Verantwoordelijk voor de hoge kwaliteit van het opgeleverde werk.;Scrum teamlid;Release Train Engineer;Agile coach;Product Owner;Scrum Master
+Het is niet toegestaan om subteams te maken, ze blijven te allen tijde een team.;Scrum teamlid;Release Train Engineer;Agile coach;Product Owner;Scrum Master
+Elk teamlid gebruikt zijn of haar vaardigheden om de taken uit te voeren, maar het team is gezamenlijk verantwoordelijk voor het eindresultaat.;Scrum teamlid;Release Train Engineer;Agile coach;Product Owner;Scrum Master
+De Developers moeten samen minimaal 80% van de benodigde vaardigheden in huis hebben om het werk te kunnen uitvoeren.;Scrum teamlid;Release Train Engineer;Agile coach;Product Owner;Scrum Master
