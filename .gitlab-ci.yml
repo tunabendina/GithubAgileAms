@@ -3,8 +3,8 @@ cqe-lint:
   tags:
     - hva
   script:
-    - git clone https://github.com/VinnyGamess/codeconventionschecker linter
-    - node linter/cli.js . --verbose
+    - git clone https://github.com/VinnyGamess/codeconventionschecker /tmp/linter
+    - node /tmp/linter/cli.js AgileAmsterdam/Assets/Scripts --verbose
   rules:
     - if: $CI_PIPELINE_SOURCE == "merge_request_event"
     - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
