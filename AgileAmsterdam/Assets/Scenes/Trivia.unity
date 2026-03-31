@@ -645,7 +645,7 @@ PrefabInstance:
     - target: {fileID: 659392518450131217, guid: f7aad390affc8fa47bd1a594e0b56b7c, type: 3}
       propertyPath: questionSetup
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 1730961628}
     - target: {fileID: 1580067885602985013, guid: f7aad390affc8fa47bd1a594e0b56b7c, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
@@ -1002,7 +1002,7 @@ PrefabInstance:
     - target: {fileID: 659392518450131217, guid: f7aad390affc8fa47bd1a594e0b56b7c, type: 3}
       propertyPath: questionSetup
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 1730961628}
     - target: {fileID: 1580067885602985013, guid: f7aad390affc8fa47bd1a594e0b56b7c, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
@@ -1151,7 +1151,7 @@ PrefabInstance:
     - target: {fileID: 659392518450131217, guid: f7aad390affc8fa47bd1a594e0b56b7c, type: 3}
       propertyPath: questionSetup
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 1730961628}
     - target: {fileID: 1580067885602985013, guid: f7aad390affc8fa47bd1a594e0b56b7c, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
@@ -1296,7 +1296,7 @@ PrefabInstance:
     - target: {fileID: 659392518450131217, guid: f7aad390affc8fa47bd1a594e0b56b7c, type: 3}
       propertyPath: questionSetup
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 1730961628}
     - target: {fileID: 1580067885602985013, guid: f7aad390affc8fa47bd1a594e0b56b7c, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
@@ -1437,7 +1437,7 @@ PrefabInstance:
     - target: {fileID: 659392518450131217, guid: f7aad390affc8fa47bd1a594e0b56b7c, type: 3}
       propertyPath: questionSetup
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 1730961628}
     - target: {fileID: 1580067885602985013, guid: f7aad390affc8fa47bd1a594e0b56b7c, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
