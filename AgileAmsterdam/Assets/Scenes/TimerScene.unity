@@ -369,15 +369,15 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TimerController
   uiDocument: {fileID: 2109877788}
-  ringSize: 100
   duration: 10
-  startFull: 1
-  progressFull: 1
-  progressEmpty: 0
   ringColor: {r: 1, g: 1, b: 1, a: 1}
   thickness: 10
-  segments: 100
   startAngle: -90
+  segments: 100
+  progress: 1
+  ringWidth: 120
+  ringHeight: 120
+  clockwise: 0
 --- !u!114 &2109877788
 MonoBehaviour:
   m_ObjectHideFlags: 0
