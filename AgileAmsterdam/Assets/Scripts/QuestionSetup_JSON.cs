@@ -11,13 +11,13 @@ public class QuestionSetupJSON : MonoBehaviour
     [SerializeField] private TextMeshProUGUI _questionText;
     [SerializeField] private AnswerButton[] _answerButtons;
 
-    private List<QuestionJSON> questions;
+    private List<QuestionJSON> _questions;
 
     private void Start()
     {
         _loader.Load();
 
-        questions = new List<QuestionJSON>(_loader.Data.Questions);
+        _questions = new List<QuestionJSON>(_loader.Data.Questions);
 
         SelectNewQuestion();
         SetQuestionValues();
@@ -26,9 +26,9 @@ public class QuestionSetupJSON : MonoBehaviour
 
     private void SelectNewQuestion()
     {
-        int randomIndex = Random.Range(0, questions.Count);
-        _currentQuestion = questions[randomIndex];
-        questions.RemoveAt(randomIndex);
+        int randomIndex = Random.Range(0, _questions.Count);
+        _currentQuestion = _questions[randomIndex];
+        _questions.RemoveAt(randomIndex);
     }
 
     private void SetQuestionValues()
@@ -49,7 +49,7 @@ public class QuestionSetupJSON : MonoBehaviour
 
     public void NextQuestion()
     {
-        if (questions.Count == 0) return;
+        if (_questions.Count == 0) return;
 
         SelectNewQuestion();
         SetQuestionValues();
