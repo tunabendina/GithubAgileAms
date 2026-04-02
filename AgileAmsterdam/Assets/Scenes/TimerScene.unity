@@ -368,16 +368,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 816e96a6e74d503419579ae97ac7c671, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TimerController
-  uiDocument: {fileID: 2109877788}
-  duration: 10
-  ringColor: {r: 1, g: 0, b: 0, a: 1}
-  thickness: 10
-  startAngle: -90
-  segments: 100
-  progress: 1
-  ringWidth: 120
-  ringHeight: 120
-  clockwise: 0
+  _uiDocument: {fileID: 0}
+  _duration: 10
+  _ringColor: {r: 1, g: 1, b: 1, a: 1}
+  _thickness: 10
+  _startAngle: -90
+  _segments: 60
+  _progress: 1
+  _ringWidth: 120
+  _ringHeight: 120
+  _clockwise: 1
 --- !u!114 &2109877788
 MonoBehaviour:
   m_ObjectHideFlags: 0
