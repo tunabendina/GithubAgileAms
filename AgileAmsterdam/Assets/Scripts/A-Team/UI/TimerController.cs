@@ -3,49 +3,49 @@ using UnityEngine.UIElements;
 
 public class SimpleRingTimerController : MonoBehaviour
 {
-    [SerializeField] private UIDocument uiDocument;
-    [SerializeField] private float duration = 10f;
-    [SerializeField] private Color ringColor = Color.green;
-    [SerializeField] private float thickness = 10f;
-    [SerializeField] private float startAngle = -90f;
-    [SerializeField] private int segments = 60;
-    [SerializeField] private float progress = 1f;
-    [SerializeField] private int ringWidth = 120;
-    [SerializeField] private int ringHeight = 120;
+    [SerializeField] private UIDocument _uiDocument;
+    [SerializeField] private float _duration = 10f;
+    [SerializeField] private Color _ringColor = Color.green;
+    [SerializeField] private float _thickness = 10f;
+    [SerializeField] private float _startAngle = -90f;
+    [SerializeField] private int _segments = 60;
+    [SerializeField] private float _progress = 1f;
+    [SerializeField] private int _ringWidth = 120;
+    [SerializeField] private int _ringHeight = 120;
 
     // Toggle added here!
-    [SerializeField] private bool clockwise = true;
+    [SerializeField] private bool _clockwise = true;
 
-    private SimpleRingTimer ring; // created in code since UI toolkit doesnt have a built-in ring timer
+    private SimpleRingTimer _ring; // created in code since UI toolkit doesnt have a built-in ring timer
 
-    private float elapsed = 0f;
+    private float _elapsed = 0f;
 
-    void Start()
+    private void Start()
     {
         // Create the ring in code
-        ring = new SimpleRingTimer
+        _ring = new SimpleRingTimer
         {
-            RingColor = ringColor,
-            Thickness = thickness,
-            Segments = segments,
-            StartAngle = startAngle,
-            Progress = progress,
-            Clockwise = clockwise // Apply the setting here
+            RingColor = _ringColor,
+            Thickness = _thickness,
+            Segments = _segments,
+            StartAngle = _startAngle,
+            Progress = _progress,
+            Clockwise = _clockwise // Apply the setting here
         };
 
-        ring.style.width = ringWidth;
-        ring.style.height = ringHeight;
+        _ring.style.width = _ringWidth;
+        _ring.style.height = _ringHeight;
 
         // Add to the UI root
-        uiDocument.rootVisualElement.Add(ring);
+        _uiDocument.rootVisualElement.Add(_ring);
     }
 
-    void Update()
+    private void Update()
     {
-        elapsed += Time.deltaTime;
-        float progress = Mathf.Clamp01(1f - (elapsed / duration));
+        _elapsed += Time.deltaTime;
+        float progress = Mathf.Clamp01(1f - (_elapsed / _duration));
 
         // Update the ring
-        ring.Progress = progress;
+       _ring.Progress = progress;
     }
 }
