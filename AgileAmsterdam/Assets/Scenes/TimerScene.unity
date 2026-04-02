@@ -370,7 +370,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::TimerController
   uiDocument: {fileID: 2109877788}
   duration: 10
-  ringColor: {r: 1, g: 1, b: 1, a: 1}
+  ringColor: {r: 1, g: 0, b: 0, a: 1}
   thickness: 10
   startAngle: -90
   segments: 100
