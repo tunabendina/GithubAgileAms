@@ -14,6 +14,7 @@ public class SimpleRingTimer : VisualElement
     private const int MinSegments = 3;
     private const float MinThickness = 0f;
     private const float MinFullCircle = 0f;
+    private float _outerRadiusDividedBy2 = 2f;
 
     // Backing fields
     private float _progress = DefaultProgress;
@@ -107,7 +108,7 @@ public class SimpleRingTimer : VisualElement
         var painter = ctx.painter2D;
         Vector2 center = contentRect.center;
 
-        float outerRadius = contentRect.width / 2f;
+        float outerRadius = contentRect.width / _outerRadiusDividedBy2;
         float innerRadius = outerRadius - _thickness;
 
         // Multiply by -1 if we want to draw counter-clockwise
