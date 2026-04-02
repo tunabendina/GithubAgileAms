@@ -5,21 +5,21 @@ using UnityEngine;
 [System.Serializable]
 public class QuestionJSON
 {
-    [SerializeField] private string question;
-    [SerializeField] private int correctAnswerIndex;
+    [SerializeField] private string _question;
+    [SerializeField] private int _correctAnswerIndex;
 
-    public string Question => question;
-    public int CorrectAnswerIndex => correctAnswerIndex;
+    public string Question => _question;
+    public int CorrectAnswerIndex => _correctAnswerIndex;
 }
 
 [System.Serializable]
 public class QuestionFile
 {
-    [SerializeField] private List<string> answerOptions;
-    [SerializeField] private List<QuestionJSON> questions;
+    [SerializeField] private List<string> _answerOptions;
+    [SerializeField] private List<QuestionJSON> _questions;
 
-    public List<string> AnswerOptions => answerOptions;
-    public List<QuestionJSON> Questions => questions;
+    public List<string> AnswerOptions => _answerOptions;
+    public List<QuestionJSON> Questions => _questions;
 }
 
 public class QuestionLoaderJSON : MonoBehaviour
