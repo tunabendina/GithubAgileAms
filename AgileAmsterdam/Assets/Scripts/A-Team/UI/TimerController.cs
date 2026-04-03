@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.UIElements;
 
-public class SimpleRingTimerController : MonoBehaviour
+public class TimerController : MonoBehaviour
 {
     [SerializeField] private UIDocument _uiDocument;
     [SerializeField] private float _duration = 10f;
