@@ -368,7 +368,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 816e96a6e74d503419579ae97ac7c671, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TimerController
-  _uiDocument: {fileID: 0}
+  _uiDocument: {fileID: 2109877788}
   _duration: 10
   _ringColor: {r: 1, g: 1, b: 1, a: 1}
   _thickness: 10
