@@ -1,3 +1,5 @@
+using System.Collections;
+using System.Net.NetworkInformation;
 using UnityEngine;
 using UnityEngine.UIElements;
 
@@ -12,13 +14,14 @@ public class TimerController : MonoBehaviour
     [SerializeField] private float _progress = 1f;
     [SerializeField] private int _ringWidth = 120;
     [SerializeField] private int _ringHeight = 120;
+    [SerializeField] private float _startDelay = 2f;
+
+    public bool isFinished { get; private set; } = false;
 
     // Toggle added here!
     [SerializeField] private bool _clockwise = true;
 
     private SimpleRingTimer _ring; // created in code since UI toolkit doesnt have a built-in ring timer
-
-    private float _elapsed = 0f;
 
     private void Start()
     {
@@ -38,14 +41,54 @@ public class TimerController : MonoBehaviour
 
         // Add to the UI root
         _uiDocument.rootVisualElement.Add(_ring);
+
+        _ring.style.position = Position.Absolute;
+
+        _ring.style.top = 10;     // distance from top
+        _ring.style.right = 10;   // distance from right
+
+
     }
 
-    private void Update()
-    {
-        _elapsed += Time.deltaTime;
-        float progress = Mathf.Clamp01(1f - (_elapsed / _duration));
+    private Coroutine timerRoutine;
 
-        // Update the ring
-       _ring.Progress = progress;
+    public void StartTimer()
+    {
+        // Stop previous timer if running
+        if (timerRoutine != null)
+            StopCoroutine(timerRoutine);
+
+        timerRoutine = StartCoroutine(TimerRoutine());
+    }
+
+    private IEnumerator TimerRoutine()
+    {
+        isFinished = false;
+        // Optional: hide ring during delay
+        _ring.style.display = DisplayStyle.None;
+
+        yield return new WaitForSeconds(_startDelay);
+
+        _ring.style.display = DisplayStyle.Flex;
+
+        float elapsed = 0f;
+
+        while (elapsed < _duration)
+        {
+            elapsed += Time.deltaTime;
+
+            float progress = Mathf.Clamp01(1f - (elapsed / _duration));
+
+            _ring.Progress = progress;
+            _ring.MarkDirtyRepaint();
+
+            yield return null;
+        }
+
+        // Ensure it's fully empty at the end
+        _ring.Progress = 0f;
+        _ring.MarkDirtyRepaint();
+
+        isFinished = true;
     }
 }

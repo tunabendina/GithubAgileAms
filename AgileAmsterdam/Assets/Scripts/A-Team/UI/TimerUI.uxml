@@ -1,6 +1,7 @@
 <ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
     <ui:VisualElement style="flex-grow: 1;">
-        <ui:Label text="Label" selectable="true" focusable="true" name="QuestionLabel" style="top: 52%; width: 52%; height: 61%; left: 21%; -unity-text-align: upper-center; font-size: 51%; white-space: pre-wrap;"/>
+        <ui:Label text="Label" selectable="true" focusable="true" name="QuestionLabel" style="top: 52%; width: 52%; height: 61%; left: 21%; -unity-text-align: upper-center; font-size: 51%; white-space: pre-wrap; color: rgb(255, 255, 255);"/>
+        <ui:ProgressBar value="22" title="" name="QuestionProgress" style="top: -61%; width: 52%;"/>
     </ui:VisualElement>
     <ui:VisualElement name="ButtonContainer" style="flex-grow: 1;">
         <ui:GroupBox style="align-items: flex-start; align-content: auto; align-self: stretch; justify-content: flex-start; top: 63%;">

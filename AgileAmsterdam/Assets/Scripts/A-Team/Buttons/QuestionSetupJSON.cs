@@ -13,6 +13,9 @@ public class QuestionSetupJSON : MonoBehaviour
 
     [SerializeField] private AnswerButton[] _answerButtons;
 
+    // Add a serialized field for TimerController
+    [SerializeField] private TimerController _timerController;
+
     private List<QuestionJSON> _questions;
 
     // Called by the QuizUIController to link the UI Element to this script
@@ -36,6 +39,7 @@ public class QuestionSetupJSON : MonoBehaviour
         SelectNewQuestion();
         SetQuestionValues();
         SetAnswerValues();
+
     }
 
     private void SelectNewQuestion()
@@ -43,6 +47,7 @@ public class QuestionSetupJSON : MonoBehaviour
         int randomIndex = Random.Range(0, _questions.Count);
         _currentQuestion = _questions[randomIndex];
         _questions.RemoveAt(randomIndex);
+        _timerController.StartTimer();
     }
 
     private void SetQuestionValues()
@@ -61,6 +66,14 @@ public class QuestionSetupJSON : MonoBehaviour
 
             _answerButtons[i].SetIsCorrect(isCorrect);
             _answerButtons[i].SetAnswerText(_loader.Data.AnswerOptions[i]);
+        }
+    }
+
+    private void Update()
+    {
+        if (_timerController.isFinished)
+        {
+            NextQuestion();
         }
     }
 
