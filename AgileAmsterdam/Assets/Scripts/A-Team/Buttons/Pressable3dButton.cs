@@ -3,25 +3,25 @@ using UnityEngine.InputSystem;
 
 public class Pressable3dButton : MonoBehaviour
 {
-    public float pressDepth = 0.1f;
-    public float pressSpeed = 10f;
+    [SerializeField] private float _pressDepth = 0.1f;
+    [SerializeField] private float _pressSpeed = 10f;
 
-    private Vector3 startPosition;
-    private Vector3 targetPosition;
+    private Vector3 _startPosition;
+    private Vector3 _targetPosition;
 
-    void Start()
+    private void Start()
     {
-        startPosition = transform.localPosition;
-        targetPosition = startPosition;
+        _startPosition = transform.localPosition;
+        _targetPosition = _startPosition;
     }
 
-    void Update()
+    private void Update()
     {
         // Smooth movement
         transform.localPosition = Vector3.Lerp(
             transform.localPosition,
-            targetPosition,
-            Time.deltaTime * pressSpeed
+            _targetPosition,
+            Time.deltaTime * _pressSpeed
         );
 
         // Detect click
@@ -45,13 +45,13 @@ public class Pressable3dButton : MonoBehaviour
         }
     }
 
-    void Press()
+    private void Press()
     {
-        targetPosition = startPosition + Vector3.down * pressDepth;
+        _targetPosition = _startPosition + Vector3.down * _pressDepth;
     }
 
-    void Release()
+    private void Release()
     {
-        targetPosition = startPosition;
+        _targetPosition = _startPosition;
     }
 }

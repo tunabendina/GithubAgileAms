@@ -4,8 +4,8 @@ using UnityEngine.UIElements;
 
 public class QuizUIController : MonoBehaviour
 {
-    public QuestionSetupJSON questionSetupScript;
-    public List<AnswerButton> answerButtonScripts;
+    [SerializeField] private QuestionSetupJSON _questionSetupScript;
+    [SerializeField] private List<AnswerButton> _answerButtonScripts;
 
     private void Awake()
     {
@@ -16,9 +16,9 @@ public class QuizUIController : MonoBehaviour
         // 1. Link the Question Text
         // Ensure you named your label "QuestionText" inside UI Builder
         var questionLabel = root.Q<Label>("QuestionLabel");
-        if (questionSetupScript != null && questionLabel != null)
+        if (_questionSetupScript != null && questionLabel != null)
         {
-            questionSetupScript.Initialize(questionLabel);
+            _questionSetupScript.Initialize(questionLabel);
         }
 
         // 2. Link the 4 Buttons
@@ -31,11 +31,11 @@ public class QuizUIController : MonoBehaviour
             root.Q<Button>("EButton")
         };
 
-        for (int i = 0; i < answerButtonScripts.Count && i < uiButtons.Count; i++)
+        for (int i = 0; i < _answerButtonScripts.Count && i < uiButtons.Count; i++)
         {
-            if (answerButtonScripts[i] != null && uiButtons[i] != null)
+            if (_answerButtonScripts[i] != null && uiButtons[i] != null)
             {
-                answerButtonScripts[i].Initialize(uiButtons[i]);
+                _answerButtonScripts[i].Initialize(uiButtons[i]);
             }
         }
     }
