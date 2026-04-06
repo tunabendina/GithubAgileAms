@@ -16,14 +16,14 @@ public class TimerController : MonoBehaviour
     [SerializeField] private int _ringHeight = 120;
     [SerializeField] private float _startDelay = 2f;
 
-    public bool isFinished { get; private set; } = false;
+    public bool IsFinished { get; private set; } = false;
 
     // Toggle added here!
     [SerializeField] private bool _clockwise = true;
 
     private SimpleRingTimer _ring; // created in code since UI toolkit doesnt have a built-in ring timer
 
-    private void Start()
+    private void Awake()
     {
         // Create the ring in code
         _ring = new SimpleRingTimer
@@ -46,8 +46,6 @@ public class TimerController : MonoBehaviour
 
         _ring.style.top = 10;     // distance from top
         _ring.style.right = 10;   // distance from right
-
-
     }
 
     private Coroutine timerRoutine;
@@ -63,7 +61,7 @@ public class TimerController : MonoBehaviour
 
     private IEnumerator TimerRoutine()
     {
-        isFinished = false;
+        IsFinished = false;
         // Optional: hide ring during delay
         _ring.style.display = DisplayStyle.None;
 
@@ -89,6 +87,6 @@ public class TimerController : MonoBehaviour
         _ring.Progress = 0f;
         _ring.MarkDirtyRepaint();
 
-        isFinished = true;
+        IsFinished = true;
     }
 }

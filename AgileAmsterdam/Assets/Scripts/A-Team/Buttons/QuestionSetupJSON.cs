@@ -18,6 +18,9 @@ public class QuestionSetupJSON : MonoBehaviour
 
     private List<QuestionJSON> _questions;
 
+    [SerializeField] private int currentQuestionIndex = 1;
+    private bool _isQuizFinished = false;
+
     // Called by the QuizUIController to link the UI Element to this script
     public void Initialize(Label questionLabelElement)
     {
@@ -71,7 +74,7 @@ public class QuestionSetupJSON : MonoBehaviour
 
     private void Update()
     {
-        if (_timerController.isFinished)
+        if (_timerController.IsFinished && !_isQuizFinished)
         {
             NextQuestion();
         }
@@ -79,6 +82,17 @@ public class QuestionSetupJSON : MonoBehaviour
 
     public void NextQuestion()
     {
+       if(_isQuizFinished) return;
+        currentQuestionIndex++;
+        QuizUIController._instance.ProgressBarUpdate();
+
+        if (currentQuestionIndex >= GameManager._instance._amountOfQuestions)
+        {
+            Debug.Log("Quiz Finished!");
+            _isQuizFinished = true;
+            return;
+        }
+
         if (_questions.Count == 0) return;
 
         SelectNewQuestion();
