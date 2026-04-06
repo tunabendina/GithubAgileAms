@@ -1,59 +1,44 @@
-using UnityEngine;
-using NativeWebSocket;
+﻿using UnityEngine;
+using SocketIOClient;
+using System;
+using UnityEngine.UI;
+using TMPro;
 
 public class NetworkManager : MonoBehaviour
 {
-    WebSocket websocket;
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    private SocketIO client;
+    [SerializeField] private TMP_InputField roomInput;
+
     async void Start()
     {
-        websocket = new WebSocket("ws://localhost:3000/socket.io/?EIO=4&transport=websocket");
+        client = new SocketIO("http://localhost:3000");
 
-        websocket.OnOpen += () =>
+        client.OnConnected += (sender, e) =>
         {
-            Debug.Log("Connection open!");
+            Debug.Log("✅ Connected to server");
         };
 
-        websocket.OnMessage += (bytes) =>
+        client.On("roomCreated", response =>
         {
-            Debug.Log("Message: " + System.Text.Encoding.UTF8.GetString(bytes));
-        };
+            Debug.Log("🏠 Room code: " + response.GetValue<string>());
+        });
 
-        websocket.OnError += (e) =>
+        client.On("playerJoined", response =>
         {
-            Debug.Log("Error! " + e);
-        };
+            Debug.Log("👤 A player joined!");
+        });
 
-        websocket.OnClose += (e) =>
-        {
-            Debug.Log("Connection closed!");
-        };
-
-        await websocket.Connect();
+        await client.ConnectAsync();
     }
 
-
-    // Update is called once per frame
-    async void Update()
+    public async void CreateRoom()
     {
-#if !UNITY_WEBGL || UNITY_EDITOR
-        if (websocket.State == WebSocketState.Open)
-        {
-            await websocket.SendText("Hello, Server!");
-        }
-#endif
+        await client.EmitAsync("createRoom");
     }
 
-    public async void SendMessageToServer(string message)
+    public async void JoinRoom(string code)
     {
-        if (websocket.State == WebSocketState.Open)
-        {
-            await websocket.SendText(message);
-        }
-    }
-
-    private async void OnApplicationQuit()
-    {
-        await websocket.Close();
+        code = roomInput.text;
+        await client.EmitAsync("joinRoom", code);
     }
 }
