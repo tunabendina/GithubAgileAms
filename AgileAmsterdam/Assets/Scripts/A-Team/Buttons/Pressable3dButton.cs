@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-public class ButtonClicking : MonoBehaviour
+public class Pressable3dButton : MonoBehaviour
 {
     public float pressDepth = 0.1f;
     public float pressSpeed = 10f;
