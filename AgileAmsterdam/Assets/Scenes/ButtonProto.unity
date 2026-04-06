@@ -151,8 +151,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 22a2c42080b7c5f45875a5965a9abf81, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HourglassUI
-  questionSetupScript: {fileID: 264392739}
-  answerButtonScripts:
+  _questionSetupScript: {fileID: 264392739}
+  _answerButtonScripts:
   - {fileID: 1352075914}
   - {fileID: 935985888}
   - {fileID: 1720760499}
@@ -277,8 +277,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c7b98716d324b344f850d3824b772b4e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ButtonClicking
-  pressDepth: 0.1
-  pressSpeed: 10
+  _pressDepth: 0.1
+  _pressSpeed: 10
 --- !u!65 &278557276
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -857,8 +857,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c7b98716d324b344f850d3824b772b4e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ButtonClicking
-  pressDepth: 0.1
-  pressSpeed: 10
+  _pressDepth: 0.1
+  _pressSpeed: 10
 --- !u!65 &1322501008
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -1029,8 +1029,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c7b98716d324b344f850d3824b772b4e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ButtonClicking
-  pressDepth: 0.1
-  pressSpeed: 10
+  _pressDepth: 0.1
+  _pressSpeed: 10
 --- !u!65 &1392186095
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -1192,8 +1192,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c7b98716d324b344f850d3824b772b4e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ButtonClicking
-  pressDepth: 0.1
-  pressSpeed: 10
+  _pressDepth: 0.1
+  _pressSpeed: 10
 --- !u!65 &1665332778
 BoxCollider:
   m_ObjectHideFlags: 0
