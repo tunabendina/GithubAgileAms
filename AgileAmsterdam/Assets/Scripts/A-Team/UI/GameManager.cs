@@ -5,7 +5,7 @@ public class GameManager : MonoBehaviour
 
     public static GameManager _instance;
 
-    [SerializeField] private int _score;
+    public int _score;
     public int _amountOfQuestions = 4;
     private void Awake()
     {
@@ -20,15 +20,4 @@ public class GameManager : MonoBehaviour
         }
     }
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
 }

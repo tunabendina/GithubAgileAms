@@ -18,14 +18,13 @@ public class TimerController : MonoBehaviour
 
     public bool IsFinished { get; private set; } = false;
 
-    // Toggle added here!
     [SerializeField] private bool _clockwise = true;
 
-    private SimpleRingTimer _ring; // created in code since UI toolkit doesnt have a built-in ring timer
+    private SimpleRingTimer _ring; 
 
     private void Awake()
     {
-        // Create the ring in code
+
         _ring = new SimpleRingTimer
         {
             RingColor = _ringColor,
@@ -33,26 +32,25 @@ public class TimerController : MonoBehaviour
             Segments = _segments,
             StartAngle = _startAngle,
             Progress = _progress,
-            Clockwise = _clockwise // Apply the setting here
+            Clockwise = _clockwise 
         };
 
         _ring.style.width = _ringWidth;
         _ring.style.height = _ringHeight;
 
-        // Add to the UI root
+
         _uiDocument.rootVisualElement.Add(_ring);
 
         _ring.style.position = Position.Absolute;
 
-        _ring.style.top = 10;     // distance from top
-        _ring.style.right = 10;   // distance from right
+        _ring.style.top = 10;    
+        _ring.style.right = 10;   
     }
 
     private Coroutine timerRoutine;
 
     public void StartTimer()
     {
-        // Stop previous timer if running
         if (timerRoutine != null)
             StopCoroutine(timerRoutine);
 
@@ -62,7 +60,6 @@ public class TimerController : MonoBehaviour
     private IEnumerator TimerRoutine()
     {
         IsFinished = false;
-        // Optional: hide ring during delay
         _ring.style.display = DisplayStyle.None;
 
         yield return new WaitForSeconds(_startDelay);
@@ -83,10 +80,28 @@ public class TimerController : MonoBehaviour
             yield return null;
         }
 
-        // Ensure it's fully empty at the end
         _ring.Progress = 0f;
         _ring.MarkDirtyRepaint();
 
         IsFinished = true;
+    }
+
+    public void StopTimer()
+    {
+        if (timerRoutine != null)
+        {
+            StopCoroutine(timerRoutine);
+            timerRoutine = null;
+        }
+
+
+        if (_ring != null)
+        {
+            _ring.style.display = DisplayStyle.None; 
+            _ring.Progress = 1f; 
+            _ring.MarkDirtyRepaint();
+        }
+
+        IsFinished = false; 
     }
 }
