@@ -1,6 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
-using TMPro;
+using UnityEngine.UIElements;
 
 public class QuestionSetupJSON : MonoBehaviour
 {
@@ -8,10 +8,24 @@ public class QuestionSetupJSON : MonoBehaviour
 
     private QuestionJSON _currentQuestion;
 
-    [SerializeField] private TextMeshProUGUI _questionText;
+    // This is now mapped to a UI Toolkit Label instead of TextMeshPro
+    private Label _questionLabel;
+
     [SerializeField] private AnswerButton[] _answerButtons;
 
     private List<QuestionJSON> _questions;
+
+    // Called by the QuizUIController to link the UI Element to this script
+    public void Initialize(Label questionLabelElement)
+    {
+        _questionLabel = questionLabelElement;
+
+        // If the question was already selected before Initialize was called, update the label now
+        if (_currentQuestion != null && _questionLabel != null)
+        {
+            _questionLabel.text = _currentQuestion.Question;
+        }
+    }
 
     private void Start()
     {
@@ -33,7 +47,10 @@ public class QuestionSetupJSON : MonoBehaviour
 
     private void SetQuestionValues()
     {
-        _questionText.text = _currentQuestion.Question;
+        if (_questionLabel != null)
+        {
+            _questionLabel.text = _currentQuestion.Question;
+        }
     }
 
     private void SetAnswerValues()
