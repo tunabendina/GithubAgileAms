@@ -1,30 +1,67 @@
 using System;
 using UnityEngine;
 using UnityEngine.EventSystems;
-using UnityEngine.UIElements;
+using UnityEngine.InputSystem;
 
-public class HouseInputManager : MonoBehaviour, IPointerClickHandler, IPointerEnterHandler, IPointerExitHandler
+public class HouseInputManager : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
 {
     [SerializeField] private GameObject _textboxQuad;
     [SerializeField] private MenuPopUpManager _menuPopUpManager;
+    private Vector3 _startPosition;
+    private Vector3 _targetPosition;
 
-    private void Start() => DeactivateHouse();
-
-    public void OnPointerClick(PointerEventData eventData)
+    private void Start()
     {
-        //TODO: make pop up show up
+        DeactivateHouseTextbox();
+        _startPosition = transform.localPosition;
+        _targetPosition = _startPosition;
+    }
+
+    private void Update()
+    {
+        if (Mouse.current.leftButton.wasPressedThisFrame)
+        {
+            Ray ray = Camera.main.ScreenPointToRay(Mouse.current.position.ReadValue());
+
+            if (Physics.Raycast(ray, out RaycastHit hit))
+            {
+                if (hit.collider.gameObject == gameObject)
+                {
+                    Press();
+                }
+            }
+        }
+
+        if (Mouse.current.leftButton.wasReleasedThisFrame)
+        {
+            Release();
+        }
     }
 
     public void OnPointerEnter(PointerEventData eventData)
     {
-        ActivateHouse();
+        ActivateHouseTextbox();
     }
 
     public void OnPointerExit(PointerEventData eventData)
     {
-        DeactivateHouse();
+        DeactivateHouseTextbox();
+    }
+    private void Press()
+    {
+        Debug.Log("Clicked");
     }
 
-    private void ActivateHouse() => _textboxQuad.SetActive(true);
-    private void DeactivateHouse() => _textboxQuad.SetActive(false);
+    private void Release()
+    {
+        _targetPosition = _startPosition;
+    }
+
+    private void ActivateHouseTextbox() => _textboxQuad.SetActive(true);
+    private void DeactivateHouseTextbox() => _textboxQuad.SetActive(false);
 }
+
+
+
+
+
