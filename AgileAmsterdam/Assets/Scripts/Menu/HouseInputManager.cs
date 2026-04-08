@@ -1,7 +1,7 @@
-using System;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
+using UnityEngine.SceneManagement;
 
 public class HouseInputManager : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
 {
@@ -49,7 +49,7 @@ public class HouseInputManager : MonoBehaviour, IPointerEnterHandler, IPointerEx
     }
     private void Press()
     {
-        Debug.Log("Clicked");
+        SceneManager.LoadScene("MinigameRoom1");
     }
 
     private void Release()
