@@ -40,10 +40,14 @@ public class CompanionBehaviour : MonoBehaviour
     [SerializeField] private float decisionInterval = 5f;
     [SerializeField] private bool useLLMDecisions = true;
 
+    private const float VELOCITY_THRESHOLD = 0.01f;
+    private const float DIRECTION_THRESHOLD = 0.001f;
+    private const float GIZMO_SPHERE_SIZE = 0.2f;
+
     [Header("Personality")]
     [TextArea(2, 5)]
     [SerializeField]
-    private string companionPersona =
+    private string _companionPersona =
         "A witty, playful, lightly sarcastic quiz companion who teases players but is always helpful.";
     [SerializeField] private string defaultMood = "playful";
 
@@ -64,7 +68,10 @@ public class CompanionBehaviour : MonoBehaviour
     private MockQuizPlayer _currentPlayerTarget;
     private Coroutine _stateCoroutine;
 
-    public CompanionState CurrentState => _currentState;
+    public CompanionState CurrentState
+    {
+        get { return _currentState; }
+    }
 
     private void Start()
     {
@@ -183,7 +190,7 @@ public class CompanionBehaviour : MonoBehaviour
         if (_companionAgent.remainingDistance > arrivalDistance)
             return false;
 
-        return !_companionAgent.hasPath || _companionAgent.velocity.sqrMagnitude < 0.01f;
+        return !_companionAgent.hasPath || _companionAgent.velocity.sqrMagnitude < VELOCITY_THRESHOLD;
     }
 
     private void SetRandomPatrolDestination()
@@ -335,7 +342,7 @@ public class CompanionBehaviour : MonoBehaviour
             isMoving = _companionAgent.velocity.sqrMagnitude > 0.01f,
             currentTargetPlayerName = _currentPlayerTarget != null ? _currentPlayerTarget.playerName : "",
             trigger = trigger,
-            companionPersona = companionPersona,
+            companionPersona = _companionPersona,
             mood = defaultMood,
             currentFocusPlayerName = debugFocusPlayer != null ? debugFocusPlayer.playerName : "",
             players = infos
@@ -458,7 +465,7 @@ public class CompanionBehaviour : MonoBehaviour
     private bool IsStandingStill()
     {
         return !_companionAgent.pathPending &&
-               _companionAgent.velocity.sqrMagnitude < 0.01f;
+               _companionAgent.velocity.sqrMagnitude < VELOCITY_THRESHOLD;
     }
 
     private void LookAtPlayerIfIdle()
@@ -478,7 +485,7 @@ public class CompanionBehaviour : MonoBehaviour
         Vector3 direction = target.position - transform.position;
         direction.y = 0f;
 
-        if (direction.sqrMagnitude < 0.001f)
+        if (direction.sqrMagnitude < DIRECTION_THRESHOLD)
             return;
 
         Quaternion targetRotation = Quaternion.LookRotation(direction.normalized);
@@ -585,7 +592,7 @@ public class CompanionBehaviour : MonoBehaviour
         Gizmos.DrawWireSphere(transform.position, patrolRadius);
 
         Gizmos.color = Color.yellow;
-        Gizmos.DrawSphere(_currentPatrolTarget, 0.2f);
+        Gizmos.DrawSphere(_currentPatrolTarget, GIZMO_SPHERE_SIZE);
 
         if (_currentPlayerTarget != null)
         {

@@ -3,19 +3,19 @@ using UnityEngine;
 public class MockQuizPlayer : MonoBehaviour
 {
     [Header("Identity")]
-    public string playerName;
-    public int score = 0;
+    public string playerName { get; set; }
+    public int score { get; set; } = 0;
 
     [HideInInspector] public float lastHelpTime = -999f;
     [HideInInspector] public float lastInteractionTime = -999f;
 
     [Header("Mock Event Flags")]
-    public bool justAnsweredCorrect;
-    public bool justAnsweredWrong;
-    public bool needsEncouragement;
+    public bool justAnsweredCorrect { get; set; }
+    public bool justAnsweredWrong { get; set; }
+    public bool needsEncouragement { get; set; }
 
     [Header("Debug")]
-    public bool debugLogs = true;
+    public bool debugLogs { get; set; } = true;
 
     [ContextMenu("Mock/Answer Correct")]
     public void MockAnswerCorrect()
