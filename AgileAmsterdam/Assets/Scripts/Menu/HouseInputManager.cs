@@ -17,25 +17,31 @@ public class HouseInputManager : MonoBehaviour, IPointerEnterHandler, IPointerEx
         _targetPosition = _startPosition;
     }
 
-    private void Update()
+        private void Update()
     {
-        if (Mouse.current.leftButton.wasPressedThisFrame)
-        {
-            Ray ray = Camera.main.ScreenPointToRay(Mouse.current.position.ReadValue());
-
-            if (Physics.Raycast(ray, out RaycastHit hit))
-            {
-                if (hit.collider.gameObject == gameObject)
-                {
-                    Press();
-                }
-            }
-        }
+        //TODO: make pop up show up
+        HandlePress();
 
         if (Mouse.current.leftButton.wasReleasedThisFrame)
         {
             Release();
         }
+    }
+
+    private void HandlePress()
+    {
+        if (!Mouse.current.leftButton.wasPressedThisFrame)
+            return;
+
+        Ray ray = Camera.main.ScreenPointToRay(Mouse.current.position.ReadValue());
+
+        if (!Physics.Raycast(ray, out RaycastHit hit))
+            return;
+
+        if (hit.collider.gameObject != gameObject)
+            return;
+
+        Press();
     }
 
     public void OnPointerEnter(PointerEventData eventData)
