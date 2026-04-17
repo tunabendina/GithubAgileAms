@@ -7,7 +7,10 @@ public class CompanionLocalBridgeClient : MonoBehaviour
 {
     [SerializeField] private string bridgeBaseUrl = "http://127.0.0.1:8000";
 
-    public string BridgeBaseUrl => bridgeBaseUrl;
+    public string BridgeBaseUrl
+    {
+        get { return bridgeBaseUrl; }
+    }
 
     public IEnumerator RequestDecision(
         BrainContextRequest context,
