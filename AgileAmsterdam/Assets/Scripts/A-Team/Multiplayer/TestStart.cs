@@ -1,23 +1,24 @@
 using FishNet;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using System;
+using System.Collections;
+using System.Collections.Generic;
+
+public enum ConnectionType
+{
+    Host,
+    Client
+}
 
 public class TestStart : MonoBehaviour
 {
-    void Update()
+    private void Start()
     {
-        if (Keyboard.current.hKey.wasPressedThisFrame)
+#if UNITY_EDITOR
+        if ParrelSync.ClonesManager.IsClone())
         {
-            Debug.Log("H pressed");
 
-            if (InstanceFinder.NetworkManager == null)
-            {
-                Debug.LogError("No NetworkManager!");
-                return;
-            }
-
-            InstanceFinder.ServerManager.StartConnection();
-            InstanceFinder.ClientManager.StartConnection();
         }
     }
 }

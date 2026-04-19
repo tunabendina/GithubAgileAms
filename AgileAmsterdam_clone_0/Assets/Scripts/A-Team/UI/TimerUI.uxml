@@ -1,0 +1,14 @@
+<ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+    <ui:VisualElement style="flex-grow: 1;">
+        <ui:Label text="Label" selectable="true" focusable="true" name="QuestionLabel" style="top: 52%; width: 52%; height: 61%; left: 21%; -unity-text-align: upper-center; font-size: 51%; white-space: pre-wrap;"/>
+    </ui:VisualElement>
+    <ui:VisualElement name="ButtonContainer" style="flex-grow: 1;">
+        <ui:GroupBox style="align-items: flex-start; align-content: auto; align-self: stretch; justify-content: flex-start; top: 63%;">
+            <ui:Button text="Button" name="AButton" style="width: 15%; height: 34%; top: auto; left: auto;"/>
+            <ui:Button text="Button" name="BButton" style="width: 15%; height: 34%; top: -35%; left: 21%; align-items: stretch; align-self: auto; justify-content: flex-start; align-content: flex-start;"/>
+            <ui:Button text="Button" name="CButton" style="width: 15%; height: 34%; top: -71%; left: 41%; right: auto;"/>
+            <ui:Button text="Button" name="DButton" style="width: 15%; height: 34%; top: -107%; left: 61%;"/>
+            <ui:Button text="Button" name="EButton" style="width: 15%; height: 34%; top: -143%; left: 82%;"/>
+        </ui:GroupBox>
+    </ui:VisualElement>
+</ui:UXML>
