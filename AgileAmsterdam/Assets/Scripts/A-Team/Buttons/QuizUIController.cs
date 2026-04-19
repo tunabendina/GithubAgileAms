@@ -175,6 +175,12 @@ public class QuizUIController : MonoBehaviour
     {
         _gameScreen.style.display = DisplayStyle.Flex;
     }
+
+    public void HideAllScreens()
+    {
+        _gameScreen.style.display = DisplayStyle.None;
+        _waitingRoot.style.display = DisplayStyle.None;
+    }
 }
 
 

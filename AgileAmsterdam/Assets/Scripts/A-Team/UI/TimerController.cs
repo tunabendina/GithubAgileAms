@@ -69,6 +69,18 @@ public class TimerController : MonoBehaviour
 
     private IEnumerator TimerRoutine()
     {
+        // Wait until the Host actually starts the game
+        while (GameManager._instance == null || !GameManager._instance.IsGameStarted())
+        {
+            yield return null;
+        }
+
+        // If you are not the actively chosen player, permanently exit the timer update
+        if (GameManager._instance.GetActivePlayerId() != InstanceFinder.ClientManager.Connection.ClientId)
+        {
+            yield break;
+        }
+
         IsFinished = false;
         _ring.style.display = DisplayStyle.None;
 
