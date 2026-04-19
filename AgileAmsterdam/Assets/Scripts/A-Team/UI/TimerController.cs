@@ -1,3 +1,5 @@
+using System.Collections;
+using System.Net.NetworkInformation;
 using UnityEngine;
 using UnityEngine.UIElements;
 
@@ -12,17 +14,17 @@ public class TimerController : MonoBehaviour
     [SerializeField] private float _progress = 1f;
     [SerializeField] private int _ringWidth = 120;
     [SerializeField] private int _ringHeight = 120;
+    [SerializeField] private float _startDelay = 2f;
 
-    // Toggle added here!
+    public bool IsFinished { get; private set; } = false;
+
     [SerializeField] private bool _clockwise = true;
 
-    private SimpleRingTimer _ring; // created in code since UI toolkit doesnt have a built-in ring timer
+    private SimpleRingTimer _ring; 
 
-    private float _elapsed = 0f;
-
-    private void Start()
+    private void Awake()
     {
-        // Create the ring in code
+
         _ring = new SimpleRingTimer
         {
             RingColor = _ringColor,
@@ -30,22 +32,76 @@ public class TimerController : MonoBehaviour
             Segments = _segments,
             StartAngle = _startAngle,
             Progress = _progress,
-            Clockwise = _clockwise // Apply the setting here
+            Clockwise = _clockwise 
         };
 
         _ring.style.width = _ringWidth;
         _ring.style.height = _ringHeight;
 
-        // Add to the UI root
+
         _uiDocument.rootVisualElement.Add(_ring);
+
+        _ring.style.position = Position.Absolute;
+
+        _ring.style.top = 10;    
+        _ring.style.right = 10;   
     }
 
-    private void Update()
-    {
-        _elapsed += Time.deltaTime;
-        float progress = Mathf.Clamp01(1f - (_elapsed / _duration));
+    private Coroutine timerRoutine;
 
-        // Update the ring
-       _ring.Progress = progress;
+    public void StartTimer()
+    {
+        if (timerRoutine != null)
+            StopCoroutine(timerRoutine);
+
+        timerRoutine = StartCoroutine(TimerRoutine());
+    }
+
+    private IEnumerator TimerRoutine()
+    {
+        IsFinished = false;
+        _ring.style.display = DisplayStyle.None;
+
+        yield return new WaitForSeconds(_startDelay);
+
+        _ring.style.display = DisplayStyle.Flex;
+
+        float elapsed = 0f;
+
+        while (elapsed < _duration)
+        {
+            elapsed += Time.deltaTime;
+
+            float progress = Mathf.Clamp01(1f - (elapsed / _duration));
+
+            _ring.Progress = progress;
+            _ring.MarkDirtyRepaint();
+
+            yield return null;
+        }
+
+        _ring.Progress = 0f;
+        _ring.MarkDirtyRepaint();
+
+        IsFinished = true;
+    }
+
+    public void StopTimer()
+    {
+        if (timerRoutine != null)
+        {
+            StopCoroutine(timerRoutine);
+            timerRoutine = null;
+        }
+
+
+        if (_ring != null)
+        {
+            _ring.style.display = DisplayStyle.None; 
+            _ring.Progress = 1f; 
+            _ring.MarkDirtyRepaint();
+        }
+
+        IsFinished = false; 
     }
 }

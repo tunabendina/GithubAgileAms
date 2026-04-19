@@ -13,15 +13,15 @@ public class AnswerButton : MonoBehaviour
 
     private string _answerText;
 
-    // Called by the UI controller to match this script with a UI Toolkit button
+ 
     public void Initialize(Button buttonElement)
     {
         _uiButton = buttonElement;
         
-        // Register the click event
+
         _uiButton.clicked += OnClick;
 
-        // Immediately apply the text if it was set before Initialize was called
+
         if(!string.IsNullOrEmpty(_answerText))
         {
             _uiButton.text = _answerText;
@@ -30,7 +30,7 @@ public class AnswerButton : MonoBehaviour
 
     public void SetAnswerText(string newText)
     {
-        _answerText = newText; // Save the text
+        _answerText = newText;
 
         if (_uiButton != null)
         {
@@ -41,6 +41,7 @@ public class AnswerButton : MonoBehaviour
     public void SetIsCorrect(bool newBool)
     {
         _isCorrect = newBool;
+        
     }
 
     private void OnClick()
@@ -48,11 +49,15 @@ public class AnswerButton : MonoBehaviour
         if(_isCorrect)
         {
             Debug.Log("CORRECT ANSWER");
+            GameManager._instance._score++;
+            QuizUIController._instance.UpdateScoreLabel();
         }
         else
         {
             Debug.Log("WRONG ANSWER");
         }
+
+        StartCoroutine(QuizUIController._instance.ShowMark(_isCorrect));
 
         // Generate a new question
         _questionSetup.NextQuestion();
@@ -60,7 +65,6 @@ public class AnswerButton : MonoBehaviour
 
     private void OnDisable()
     {
-        // Always unregister events to prevent memory leaks in UI Toolkit
         if (_uiButton != null)
         {
             _uiButton.clicked -= OnClick;

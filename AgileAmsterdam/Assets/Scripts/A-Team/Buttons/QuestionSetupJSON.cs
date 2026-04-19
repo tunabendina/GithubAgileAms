@@ -8,19 +8,20 @@ public class QuestionSetupJSON : MonoBehaviour
 
     private QuestionJSON _currentQuestion;
 
-    // This is now mapped to a UI Toolkit Label instead of TextMeshPro
     private Label _questionLabel;
 
     [SerializeField] private AnswerButton[] _answerButtons;
 
+    [SerializeField] private TimerController _timerController;
+
     private List<QuestionJSON> _questions;
 
-    // Called by the QuizUIController to link the UI Element to this script
+    [SerializeField] private int currentQuestionIndex = 1;
+    private bool _isQuizFinished = false;
+
     public void Initialize(Label questionLabelElement)
     {
         _questionLabel = questionLabelElement;
-
-        // If the question was already selected before Initialize was called, update the label now
         if (_currentQuestion != null && _questionLabel != null)
         {
             _questionLabel.text = _currentQuestion.Question;
@@ -36,6 +37,7 @@ public class QuestionSetupJSON : MonoBehaviour
         SelectNewQuestion();
         SetQuestionValues();
         SetAnswerValues();
+
     }
 
     private void SelectNewQuestion()
@@ -43,12 +45,18 @@ public class QuestionSetupJSON : MonoBehaviour
         int randomIndex = Random.Range(0, _questions.Count);
         _currentQuestion = _questions[randomIndex];
         _questions.RemoveAt(randomIndex);
+        _timerController.StartTimer();
     }
 
     private void SetQuestionValues()
     {
         if (_questionLabel != null)
-        {
+        {   
+            if (_isQuizFinished)
+            {
+                _questionLabel.text = "Quiz Finished! Your final score is: " + GameManager._instance._score;
+                return;
+            }
             _questionLabel.text = _currentQuestion.Question;
         }
     }
@@ -64,8 +72,37 @@ public class QuestionSetupJSON : MonoBehaviour
         }
     }
 
+    private void Update()
+    {
+        if (_timerController.IsFinished && !_isQuizFinished)
+        {
+            NextQuestion();
+        }
+    }
+
     public void NextQuestion()
     {
+        if (_isQuizFinished)
+        {
+
+            return;
+        }
+
+        currentQuestionIndex++;
+
+        if (currentQuestionIndex > GameManager._instance._amountOfQuestions)
+        {
+            Debug.Log("Quiz Finished!");
+            _isQuizFinished = true;
+
+            _timerController.StopTimer();
+            SetQuestionValues(); 
+            QuizUIController._instance.TurnOffGame();
+            return;
+        }
+
+        QuizUIController._instance.ProgressBarUpdate();
+
         if (_questions.Count == 0) return;
 
         SelectNewQuestion();

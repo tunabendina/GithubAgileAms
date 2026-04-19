@@ -3,7 +3,6 @@ using UnityEngine.UIElements;
 
 public class SimpleRingTimer : VisualElement
 {
-    // Constants for default values and constraints
     private const float DefaultProgress = 1f;
     private const float DefaultThickness = 10f;
     private const int DefaultSegments = 60;
@@ -16,7 +15,6 @@ public class SimpleRingTimer : VisualElement
     private const float MinFullCircle = 0f;
     private float _outerRadiusDividedBy2 = 2f;
 
-    // Backing fields
     private float _progress = DefaultProgress;
     private Color _ringColor = Color.green;
     private float _thickness = DefaultThickness;
@@ -111,14 +109,12 @@ public class SimpleRingTimer : VisualElement
         float outerRadius = contentRect.width / _outerRadiusDividedBy2;
         float innerRadius = outerRadius - _thickness;
 
-        // Multiply by -1 if we want to draw counter-clockwise
         float directionMultiplier = _clockwise ? 1f : -1f;
         float angleMax = _progress * _fullCircle * directionMultiplier;
 
         painter.fillColor = _ringColor;
         painter.BeginPath();
 
-        // OUTER ARC
         for (int i = 0; i <= _segments; i++)
         {
             float t = (float)i / _segments;
@@ -133,7 +129,6 @@ public class SimpleRingTimer : VisualElement
             else painter.LineTo(point);
         }
 
-        // INNER ARC (reverse)
         for (int i = _segments; i >= 0; i--)
         {
             float t = (float)i / _segments;

@@ -17,14 +17,12 @@ public class Pressable3dButton : MonoBehaviour
 
     private void Update()
     {
-        // Smooth movement
         transform.localPosition = Vector3.Lerp(
             transform.localPosition,
             _targetPosition,
             Time.deltaTime * _pressSpeed
         );
 
-        // Detect click
         if (Mouse.current.leftButton.wasPressedThisFrame)
         {
             Ray ray = Camera.main.ScreenPointToRay(Mouse.current.position.ReadValue());
@@ -38,7 +36,6 @@ public class Pressable3dButton : MonoBehaviour
             }
         }
 
-        // Release when mouse released
         if (Mouse.current.leftButton.wasReleasedThisFrame)
         {
             Release();
