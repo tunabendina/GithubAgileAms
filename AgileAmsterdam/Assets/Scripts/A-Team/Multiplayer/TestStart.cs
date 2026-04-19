@@ -32,40 +32,23 @@ public class TestStart : MonoBehaviour
         InstanceFinder.ClientManager.OnClientConnectionState -= OnClientConnectionState;
     }
 
-
     private void OnClientConnectionState(ClientConnectionStateArgs args)
     {
         if (args.ConnectionState == LocalConnectionState.Stopping)
         {
-            EditorApplication.isPlaying = false;
+            UnityEditor.EditorApplication.isPlaying = false;
         }
     }
 #endif
 
-    private void Start()
+    public void StartHost()
     {
-#if UNITY_EDITOR
-        if (ParrelSync.ClonesManager.IsClone())
-        {
-            InstanceFinder.ClientManager.StartConnection();
-        }
-        else
-        {
-            if (connectionType == ConnectionType.Host)
-            {
-                InstanceFinder.ServerManager.StartConnection(); 
-                InstanceFinder.ClientManager.StartConnection();
-            }
-            else
-            {
-                InstanceFinder.ClientManager.StartConnection();
-            }
-            
-        }
-#endif
+        InstanceFinder.ServerManager.StartConnection();
+        
+    }
 
-#if DEDICATED_SERVER
-        InstanceFinder.ServerManager.StartConnection(); 
-#endif
+    public void StartClient()
+    {
+        InstanceFinder.ClientManager.StartConnection();
     }
 }

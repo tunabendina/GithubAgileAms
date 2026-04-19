@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Rendering;
 using UnityEngine.UIElements;
 
 public class QuizUIController : MonoBehaviour
@@ -15,7 +16,12 @@ public class QuizUIController : MonoBehaviour
     private UIDocument _mainUIDocument;
     private VisualElement _root;
     private List<Button> uiButtons;
-
+    public VisualElement _startScreen;
+    private Button _startButton;
+    private VisualElement _gameScreen;
+    private Button _startHostButton;
+    private Button _startClientButton;
+    private VisualElement _waitingRoot;
 
     [SerializeField] UIDocument _progressBarUI;
     public static QuizUIController _instance;
@@ -37,6 +43,29 @@ public class QuizUIController : MonoBehaviour
 
         _mainUIDocument = GetComponent<UIDocument>();
         _root = _mainUIDocument.rootVisualElement;
+        _gameScreen = _root.Q<VisualElement>("GameScreen");
+        _waitingRoot = _root.Q<VisualElement>("WaitingScreen");
+        _startScreen = _root.Q<VisualElement>("StartScreen");
+        _startButton = _startScreen.Q<Button>("StartButton");
+        _startHostButton = _startScreen.Q<Button>("StartHostButton");
+        _startClientButton = _startScreen.Q<Button>("StartClientButton");
+
+
+        _startButton.style.display = DisplayStyle.None;
+        _startButton.clicked += GameManager._instance.StartGame;
+        _startButton.clicked += () => _gameScreen.style.display = DisplayStyle.Flex;;
+        var starter = FindFirstObjectByType<TestStart>();
+        _startHostButton.clicked += () =>
+        {
+            _startButton.style.display = DisplayStyle.Flex;
+            starter.StartHost();
+        };
+
+        _startClientButton.clicked += () =>
+        {
+            _startButton.style.display = DisplayStyle.None;
+            starter.StartClient();
+        };
 
 
         _questionLabel = _root.Q<Label>("QuestionLabel");
@@ -134,6 +163,13 @@ public class QuizUIController : MonoBehaviour
                 button.style.visibility = Visibility.Hidden;
         }
     }
+
+    public void ShowWaitingScreen()
+    {
+        _gameScreen.style.display = DisplayStyle.None;
+        _waitingRoot.style.display = DisplayStyle.Flex;
+    }
+
 }
 
 
