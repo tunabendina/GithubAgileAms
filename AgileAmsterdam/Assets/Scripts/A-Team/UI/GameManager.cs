@@ -60,7 +60,20 @@ public class GameManager : NetworkBehaviour
 
         if (QuizUIController._instance != null)
         {
+            // First hide the start screen sync logic
             QuizUIController._instance._startScreen.style.display = DisplayStyle.None;
+            
+            // Prevent the Host/Server from playing the game
+            if (IsServerInitialized)
+            {
+                // Show the waiting screen on the Host
+                QuizUIController._instance.ShowWaitingScreen();
+            }
+            else
+            {
+                // Display the game screen on all connected clients
+                QuizUIController._instance.ShowGameScreen();
+            }
         }
         else
         {

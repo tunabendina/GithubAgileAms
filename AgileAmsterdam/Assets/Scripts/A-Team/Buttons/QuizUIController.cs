@@ -53,7 +53,7 @@ public class QuizUIController : MonoBehaviour
 
         _startButton.style.display = DisplayStyle.None;
         _startButton.clicked += GameManager._instance.StartGame;
-        _startButton.clicked += () => _gameScreen.style.display = DisplayStyle.Flex;;
+        
         var starter = FindFirstObjectByType<TestStart>();
         _startHostButton.clicked += () =>
         {
@@ -170,6 +170,11 @@ public class QuizUIController : MonoBehaviour
         _waitingRoot.style.display = DisplayStyle.Flex;
     }
 
+    // Add this public method to toggle the game screen on
+    public void ShowGameScreen()
+    {
+        _gameScreen.style.display = DisplayStyle.Flex;
+    }
 }
 
 

@@ -2,6 +2,7 @@ using System.Collections;
 using System.Net.NetworkInformation;
 using UnityEngine;
 using UnityEngine.UIElements;
+using FishNet; // Added namespace for FishNet
 
 public class TimerController : MonoBehaviour
 {
@@ -45,12 +46,21 @@ public class TimerController : MonoBehaviour
 
         _ring.style.top = 10;    
         _ring.style.right = 10;   
+        
+        // Hide the ring by default so it doesn't show up early on the Host
+        _ring.style.display = DisplayStyle.None;
     }
 
     private Coroutine timerRoutine;
 
     public void StartTimer()
     {
+        // Prevent the timer from running on the Host/Server instance
+        if (InstanceFinder.IsServerStarted)
+        {
+            return;
+        }
+
         if (timerRoutine != null)
             StopCoroutine(timerRoutine);
 
