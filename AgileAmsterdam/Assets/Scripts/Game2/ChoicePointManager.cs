@@ -23,11 +23,14 @@ public class ChoicePointManager : MonoBehaviour
     private void Start()
     {
         ChoicePoint[] choicePoints = UnityEngine.Object.FindObjectsByType<ChoicePoint>(FindObjectsSortMode.None);
+        Debug.Log($"Found {choicePoints.Length} ChoicePoint objects");
+        
         foreach (ChoicePoint point in choicePoints)
         {
+            Debug.Log($"Registering: {point.ChoicePointName} (Active: {point.gameObject.activeSelf}, Scene: {point.gameObject.scene.name})");
             _choicePoints[point.ChoicePointName] = point;
         }
-        Debug.Log($"Registered {_choicePoints.Count} choice points");
+        Debug.Log($"Registered {_choicePoints.Count} choice points in dictionary");
     }
 
     public void TriggerChoicePoint(ChoicePoint choicePoint)
