@@ -55,7 +55,7 @@ public class QuestionSetupJSON : MonoBehaviour
             if (_isQuizFinished)
             {
                 // Print both team scores instead of the old single _score
-                _questionLabel.text = $"Quiz Finished!\nTeam 1 Score: {GameManager._instance.team1Score}\nTeam 2 Score: {GameManager._instance.team2Score}";
+                _questionLabel.text = $"Quiz geëindigd!\nTeam 1 Score: {GameManager._instance.team1Score}\nTeam 2 Score: {GameManager._instance.team2Score}";
                 return;
             }
             _questionLabel.text = _currentQuestion.Question;
@@ -93,7 +93,6 @@ public class QuestionSetupJSON : MonoBehaviour
 
         if (currentQuestionIndex > GameManager._instance._amountOfQuestions)
         {
-            Debug.Log("Quiz Finished!");
             _isQuizFinished = true;
 
             _timerController.StopTimer();

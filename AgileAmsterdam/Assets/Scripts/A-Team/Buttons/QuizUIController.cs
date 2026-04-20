@@ -105,7 +105,6 @@ public class QuizUIController : MonoBehaviour
 
         _timerController = FindFirstObjectByType<TimerController>();
 
-        // Grab the actual label from inside the waiting screen so we can write to it
         _waitingLabel = _waitingRoot.Q<Label>("WaitingLabel"); 
     }
 
@@ -154,7 +153,7 @@ public class QuizUIController : MonoBehaviour
         if (_scoreLabel != null)
         {
             // Show scores for both teams
-            _scoreLabel.text = $"T1 Score: {GameManager._instance.team1Score} | T2 Score: {GameManager._instance.team2Score}";
+            _scoreLabel.text = $"Team 1 Score: {GameManager._instance.team1Score} | Team 2 Score: {GameManager._instance.team2Score}";
         }
     }
 
@@ -178,7 +177,7 @@ public class QuizUIController : MonoBehaviour
         // Update the label text 
         if (_waitingLabel != null && assignedTeamNumber > 0)
         {
-            _waitingLabel.text = $"You are on Team {assignedTeamNumber}.\nWaiting for your teammate to answer...";
+            _waitingLabel.text = $"U zit in team {assignedTeamNumber}.\n Wachten op uw teamgenoot om te antwoorden...";
         }
     }
 

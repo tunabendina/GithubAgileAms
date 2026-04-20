@@ -10,7 +10,5 @@ public class PlayerNetwork : NetworkBehaviour
     public override void OnStartClient()
     {
         base.OnStartClient();
-
-        Debug.Log($"Player spawned: {playerName.Value}, Team: {teamId.Value}");
     }
 }

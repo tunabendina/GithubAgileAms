@@ -47,16 +47,10 @@ public class AnswerButton : MonoBehaviour
     private void OnClick()
     {
         if(_isCorrect)
-        {
-            Debug.Log("CORRECT ANSWER");
-            
+        {      
             // Tell the network server to update the score for everyone
             GameManager._instance.ServerAddScore();
             
-        }
-        else
-        {
-            Debug.Log("WRONG ANSWER");
         }
 
         StartCoroutine(QuizUIController._instance.ShowMark(_isCorrect));
