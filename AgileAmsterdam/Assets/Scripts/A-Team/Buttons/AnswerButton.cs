@@ -53,8 +53,6 @@ public class AnswerButton : MonoBehaviour
             // Tell the network server to update the score for everyone
             GameManager._instance.ServerAddScore();
             
-            // REMOVED: GameManager._instance._score++;
-            // REMOVED: QuizUIController._instance.UpdateScoreLabel();
         }
         else
         {
