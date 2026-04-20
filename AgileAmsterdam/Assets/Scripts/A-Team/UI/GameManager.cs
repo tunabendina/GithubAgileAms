@@ -4,74 +4,79 @@ using FishNet.Object;
 using FishNet.Object.Synchronizing;
 using System.Collections;
 using System.Collections.Generic;
-using FishNet; // Need FishNet for InstanceFinder
+using FishNet;
+using FishNet.Connection; // Needed for passing NetworkConnection
 
 public class GameManager : NetworkBehaviour
 {
     public static GameManager _instance;
 
-    public int _score;
+    public int team1Score;
+    public int team2Score;
     public int _amountOfQuestions = 4;
 
-    // Updated to use SyncVar<bool> as per FishNet's new API
     private readonly SyncVar<bool> gameStarted = new SyncVar<bool>(false);
     
-    // Save the Connection ID of the player randomly chosen to play
-    private readonly SyncVar<int> activePlayerId = new SyncVar<int>(-1);
+    // Track 2 active players, one per team
+    private readonly SyncVar<int> activePlayerTeam1Id = new SyncVar<int>(-1);
+    private readonly SyncVar<int> activePlayerTeam2Id = new SyncVar<int>(-1);
+
+    // Dictionary on the server to remember which client is on which team 
+    private Dictionary<int, int> playerTeams = new Dictionary<int, int>();
 
     private void Awake()
     {
-        if (_instance != null)
-        {
-            Destroy(gameObject);
-        }
-        else
-        {
-            _instance = this;
-        }
+        if (_instance != null) Destroy(gameObject);
+        else _instance = this;
     }
 
     public void StartGame()
     {
-        // Only run this logic natively on the server/host
         if (!IsServerInitialized) return;
 
         Debug.Log("HOST started game");
 
-        List<int> validClients = new List<int>();
+        List<int> team1 = new List<int>();
+        List<int> team2 = new List<int>();
+        playerTeams.Clear(); // reset teams
 
-        // Gather all connected clients, but skip the Host's connection
+        // Alternate assigning players to Team 1 and Team 2
+        bool flipTeam = false;
+
         foreach (var conn in InstanceFinder.ServerManager.Clients.Values)
         {
+            // Skip the Host connection
             if (InstanceFinder.ClientManager.Connection != null && conn.ClientId == InstanceFinder.ClientManager.Connection.ClientId)
                 continue;
 
-            validClients.Add(conn.ClientId);
+            if (flipTeam) 
+            {
+                team2.Add(conn.ClientId);
+                playerTeams[conn.ClientId] = 2; // Save mapping for score checks later
+            }
+            else 
+            {
+                team1.Add(conn.ClientId);
+                playerTeams[conn.ClientId] = 1;
+            }
+            flipTeam = !flipTeam; // Swap team assignment for the next client
         }
 
-        if (validClients.Count > 0)
-        {
-            // Pick a random valid client to be the active player
-            activePlayerId.Value = validClients[Random.Range(0, validClients.Count)];
-        }
+        // Pick one random active player for each team
+        if (team1.Count > 0) activePlayerTeam1Id.Value = team1[Random.Range(0, team1.Count)];
+        if (team2.Count > 0) activePlayerTeam2Id.Value = team2[Random.Range(0, team2.Count)];
 
         gameStarted.Value = true;
+        
+        StartCoroutine(ApplyGameStart());
     }
 
-    private void OnEnable()
-    {
-        gameStarted.OnChange += OnGameStartedChanged;
-    }
-
-    private void OnDisable()
-    {
-        gameStarted.OnChange -= OnGameStartedChanged;
-    }
+    private void OnEnable() => gameStarted.OnChange += OnGameStartedChanged;
+    private void OnDisable() => gameStarted.OnChange -= OnGameStartedChanged;
 
     private void OnGameStartedChanged(bool prev, bool next, bool asServer)
     {
-        if (!next) return;
-
+        if (!next || asServer) return;
         StartCoroutine(ApplyGameStart());
     }
 
@@ -79,7 +84,6 @@ public class GameManager : NetworkBehaviour
     {
         // wait 1 frame so UI Toolkit is ready
         yield return null;
-
         Debug.Log("Game started on client");
 
         if (QuizUIController._instance != null)
@@ -95,8 +99,10 @@ public class GameManager : NetworkBehaviour
             }
             else
             {
-                // Display the game screen only for the randomly chosen active player
-                if (InstanceFinder.ClientManager.Connection.ClientId == activePlayerId.Value)
+                int myId = InstanceFinder.ClientManager.Connection.ClientId;
+
+                // Show the game UI if this client is the active player for EITHER team
+                if (myId == activePlayerTeam1Id.Value || myId == activePlayerTeam2Id.Value)
                 {
                     QuizUIController._instance.ShowGameScreen();
                 }
@@ -106,35 +112,41 @@ public class GameManager : NetworkBehaviour
                 }
             }
         }
-        else
-        {
-            Debug.LogError("QuizUIController not found!");
-        }
     }
 
-
-    public void SetActivePlayer(NetworkObject activePlayer)
+    // Server score handler takes 'NetworkConnection' as a parameter automatically populated by FishNet
+    [ServerRpc(RequireOwnership = false)]
+    public void ServerAddScore(NetworkConnection caller = null)
     {
-        bool isMe = activePlayer.IsOwner;
+        if (caller == null) return;
 
-        if (isMe)
+        // Check which team the caller is assigned to
+        if (playerTeams.TryGetValue(caller.ClientId, out int team))
         {
-            StartGame();
+            if (team == 1) team1Score++;
+            else if (team == 2) team2Score++;
         }
-        else
+        
+        ObserversUpdateScore(team1Score, team2Score);
+    }
+
+    [ObserversRpc]
+    private void ObserversUpdateScore(int t1Score, int t2Score)
+    {
+        team1Score = t1Score;
+        team2Score = t2Score;
+
+        if (QuizUIController._instance != null)
         {
-            QuizUIController._instance.ShowWaitingScreen();
+            QuizUIController._instance.UpdateScoreLabel();
         }
     }
     
-    public bool IsGameStarted()
-    {
-        return gameStarted.Value;
-    }
+    public bool IsGameStarted() => gameStarted.Value;
 
-    // A helper getter for the timer to know who is playing
-    public int GetActivePlayerId()
+    // Check if the given client ID is the active player for either Team 1 or Team 2
+    public bool IsActivePlayer(int clientId)
     {
-        return activePlayerId.Value;
+        return clientId == activePlayerTeam1Id.Value || clientId == activePlayerTeam2Id.Value;
     }
 }

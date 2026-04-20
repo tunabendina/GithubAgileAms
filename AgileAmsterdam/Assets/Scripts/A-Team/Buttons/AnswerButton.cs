@@ -49,8 +49,12 @@ public class AnswerButton : MonoBehaviour
         if(_isCorrect)
         {
             Debug.Log("CORRECT ANSWER");
-            GameManager._instance._score++;
-            QuizUIController._instance.UpdateScoreLabel();
+            
+            // Tell the network server to update the score for everyone
+            GameManager._instance.ServerAddScore();
+            
+            // REMOVED: GameManager._instance._score++;
+            // REMOVED: QuizUIController._instance.UpdateScoreLabel();
         }
         else
         {

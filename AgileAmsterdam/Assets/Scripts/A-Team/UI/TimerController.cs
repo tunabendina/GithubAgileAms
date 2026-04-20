@@ -75,8 +75,14 @@ public class TimerController : MonoBehaviour
             yield return null;
         }
 
-        // If you are not the actively chosen player, permanently exit the timer update
-        if (GameManager._instance.GetActivePlayerId() != InstanceFinder.ClientManager.Connection.ClientId)
+        // Safety check: Ensure we actually have a connection
+        if (InstanceFinder.ClientManager.Connection == null)
+        {
+            yield break;
+        }
+
+        // If you are NOT the actively chosen player for either team, permanently exit the timer update
+        if (!GameManager._instance.IsActivePlayer(InstanceFinder.ClientManager.Connection.ClientId))
         {
             yield break;
         }

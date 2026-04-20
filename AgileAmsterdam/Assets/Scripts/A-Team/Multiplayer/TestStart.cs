@@ -11,15 +11,10 @@ using UnityEditor;
 using ParrelSync;
 #endif
 
-public enum ConnectionType
-{
-    Host,
-    Client
-}
 
 public class TestStart : MonoBehaviour
 {
-    public ConnectionType connectionType;
+
 
 #if UNITY_EDITOR
     private void OnEnable()

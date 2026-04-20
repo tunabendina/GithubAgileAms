@@ -148,7 +148,8 @@ public class QuizUIController : MonoBehaviour
     {
         if (_scoreLabel != null)
         {
-            _scoreLabel.text = $"Score: {GameManager._instance._score}";
+            // Show scores for both teams
+            _scoreLabel.text = $"T1 Score: {GameManager._instance.team1Score} | T2 Score: {GameManager._instance.team2Score}";
         }
     }
 

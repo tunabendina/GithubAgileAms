@@ -54,7 +54,8 @@ public class QuestionSetupJSON : MonoBehaviour
         {   
             if (_isQuizFinished)
             {
-                _questionLabel.text = "Quiz Finished! Your final score is: " + GameManager._instance._score;
+                // Print both team scores instead of the old single _score
+                _questionLabel.text = $"Quiz Finished!\nTeam 1 Score: {GameManager._instance.team1Score}\nTeam 2 Score: {GameManager._instance.team2Score}";
                 return;
             }
             _questionLabel.text = _currentQuestion.Question;
