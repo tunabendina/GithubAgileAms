@@ -111,6 +111,7 @@ public class GameManager : NetworkBehaviour
                 // Show the game UI if this client is the active player for EITHER team
                 if (myId == activePlayerTeam1Id.Value || myId == activePlayerTeam2Id.Value)
                 {
+                    QuizUIController._instance._assignedTeamLabel.text = $"You are on Team {myTeam}";
                     QuizUIController._instance.ShowGameScreen();
                 }
                 else

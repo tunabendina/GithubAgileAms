@@ -23,6 +23,7 @@ public class QuizUIController : MonoBehaviour
     private Button _startClientButton;
     private VisualElement _waitingRoot;
     private Label _waitingLabel;
+    public Label _assignedTeamLabel;
 
     [SerializeField] UIDocument _progressBarUI;
     public static QuizUIController _instance;
@@ -50,7 +51,7 @@ public class QuizUIController : MonoBehaviour
         _startButton = _startScreen.Q<Button>("StartButton");
         _startHostButton = _startScreen.Q<Button>("StartHostButton");
         _startClientButton = _startScreen.Q<Button>("StartClientButton");
-
+        _assignedTeamLabel = _gameScreen.Q<Label>("TeamLabel");
 
         _startButton.style.display = DisplayStyle.None;
         _startButton.clicked += GameManager._instance.StartGame;
