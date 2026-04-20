@@ -20,6 +20,6 @@
         </ui:VisualElement>
     </ui:VisualElement>
     <ui:VisualElement name="WaitingScreen" style="flex-grow: 1; display: none;">
-        <ui:Label text="Player 1 is choosing.." style="top: 44%; align-items: center; color: rgb(255, 255, 255); -unity-text-align: upper-center; font-size: 88px;"/>
+        <ui:Label text="Player 1 is choosing.." name="WaitingLabel" style="top: 44%; align-items: center; color: rgb(255, 255, 255); -unity-text-align: upper-center; font-size: 88px;"/>
     </ui:VisualElement>
 </ui:UXML>

@@ -21,8 +21,8 @@ public class GameManager : NetworkBehaviour
     private readonly SyncVar<int> activePlayerTeam1Id = new SyncVar<int>(-1);
     private readonly SyncVar<int> activePlayerTeam2Id = new SyncVar<int>(-1);
 
-    // Dictionary on the server to remember which client is on which team 
-    private Dictionary<int, int> playerTeams = new Dictionary<int, int>();
+    // Change this from a regular Dictionary to a SyncDictionary!
+    private readonly SyncDictionary<int, int> playerTeams = new SyncDictionary<int, int>();
 
     private void Awake()
     {
@@ -101,6 +101,13 @@ public class GameManager : NetworkBehaviour
             {
                 int myId = InstanceFinder.ClientManager.Connection.ClientId;
 
+                // Map out what team the current player is on using the SyncDictionary
+                int myTeam = 0;
+                if (playerTeams.ContainsKey(myId))
+                {
+                    myTeam = playerTeams[myId];
+                }
+
                 // Show the game UI if this client is the active player for EITHER team
                 if (myId == activePlayerTeam1Id.Value || myId == activePlayerTeam2Id.Value)
                 {
@@ -108,7 +115,8 @@ public class GameManager : NetworkBehaviour
                 }
                 else
                 {
-                    QuizUIController._instance.ShowWaitingScreen();
+                    // Pass the team number to the waiting screen!
+                    QuizUIController._instance.ShowWaitingScreen(myTeam);
                 }
             }
         }

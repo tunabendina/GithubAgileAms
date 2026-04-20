@@ -22,6 +22,7 @@ public class QuizUIController : MonoBehaviour
     private Button _startHostButton;
     private Button _startClientButton;
     private VisualElement _waitingRoot;
+    private Label _waitingLabel;
 
     [SerializeField] UIDocument _progressBarUI;
     public static QuizUIController _instance;
@@ -102,6 +103,9 @@ public class QuizUIController : MonoBehaviour
         _progressBar.title = $"{_progressBar.value} / {GameManager._instance._amountOfQuestions}";
 
         _timerController = FindFirstObjectByType<TimerController>();
+
+        // Grab the actual label from inside the waiting screen so we can write to it
+        _waitingLabel = _waitingRoot.Q<Label>("WaitingLabel"); 
     }
 
     public void ProgressBarUpdate()
@@ -165,10 +169,16 @@ public class QuizUIController : MonoBehaviour
         }
     }
 
-    public void ShowWaitingScreen()
+    public void ShowWaitingScreen(int assignedTeamNumber = 0)
     {
         _gameScreen.style.display = DisplayStyle.None;
         _waitingRoot.style.display = DisplayStyle.Flex;
+
+        // Update the label text 
+        if (_waitingLabel != null && assignedTeamNumber > 0)
+        {
+            _waitingLabel.text = $"You are on Team {assignedTeamNumber}.\nWaiting for your teammate to answer...";
+        }
     }
 
     // Add this public method to toggle the game screen on
