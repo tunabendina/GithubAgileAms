@@ -7,6 +7,7 @@ public class HouseInputManager : MonoBehaviour, IPointerEnterHandler, IPointerEx
 {
     [SerializeField] private GameObject _textboxQuad;
     [SerializeField] private MenuPopUpManager _menuPopUpManager;
+    [SerializeField] private string _levelName;
     private Vector3 _startPosition;
     private Vector3 _targetPosition;
 
@@ -55,7 +56,7 @@ public class HouseInputManager : MonoBehaviour, IPointerEnterHandler, IPointerEx
     }
     private void Press()
     {
-        SceneManager.LoadScene("MinigameRoom1");
+        SceneManager.LoadScene(_levelName);
     }
 
     private void Release()

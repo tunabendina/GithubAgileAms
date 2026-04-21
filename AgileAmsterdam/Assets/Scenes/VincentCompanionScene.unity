@@ -793,14 +793,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7f3e682361d9c4f4593eea38c75013e1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MockQuizPlayer
-  playerName: Yennis
-  score: 10
   lastHelpTime: -999
   lastInteractionTime: -999
-  justAnsweredCorrect: 0
-  justAnsweredWrong: 0
-  needsEncouragement: 0
-  debugLogs: 1
 --- !u!1001 &582368416
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1705,14 +1699,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7f3e682361d9c4f4593eea38c75013e1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MockQuizPlayer
-  playerName: Tuna
-  score: 10
   lastHelpTime: -999
   lastInteractionTime: -999
-  justAnsweredCorrect: 0
-  justAnsweredWrong: 0
-  needsEncouragement: 0
-  debugLogs: 1
 --- !u!1 &1294879420
 GameObject:
   m_ObjectHideFlags: 0
@@ -1737,7 +1725,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1294879420}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -1745,7 +1733,7 @@ Transform:
   - {fileID: 549976289}
   - {fileID: 1199667165}
   - {fileID: 1791378164}
-  m_Father: {fileID: 0}
+  m_Father: {fileID: 3061667064562464907}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1348561091
 PrefabInstance:
@@ -2306,14 +2294,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7f3e682361d9c4f4593eea38c75013e1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MockQuizPlayer
-  playerName: Vincent
-  score: 10
   lastHelpTime: -999
   lastInteractionTime: -999
-  justAnsweredCorrect: 0
-  justAnsweredWrong: 0
-  needsEncouragement: 0
-  debugLogs: 1
 --- !u!1001 &1819271935
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -4049,7 +4031,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3862277633890744294}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -4057,7 +4039,7 @@ Transform:
   - {fileID: 7978810109896725499}
   - {fileID: 8055269007760275854}
   - {fileID: 5255082198206342159}
-  m_Father: {fileID: 0}
+  m_Father: {fileID: 3061667064562464907}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1192367260603342668
 GameObject:
@@ -5653,6 +5635,8 @@ Transform:
   - {fileID: 7427476569417047492}
   - {fileID: 479247775}
   - {fileID: 945538400}
+  - {fileID: 1114260474643802488}
+  - {fileID: 1294879421}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &3123925285351070398
@@ -8106,7 +8090,8 @@ MonoBehaviour:
   rotateSpeed: 1
   decisionInterval: 15
   useLLMDecisions: 1
-  companionPersona: A witty, sarcastic but helpful quiz companion.
+  _companionPersona: A witty, playful, lightly sarcastic quiz companion who teases
+    players but is always helpful.
   defaultMood: playful
   debugFocusPlayer: {fileID: 0}
   clearFlagsAfterReaction: 1
@@ -10381,5 +10366,3 @@ SceneRoots:
   - {fileID: 1084169917}
   - {fileID: 454732225}
   - {fileID: 3061667064562464907}
-  - {fileID: 1114260474643802488}
-  - {fileID: 1294879421}
