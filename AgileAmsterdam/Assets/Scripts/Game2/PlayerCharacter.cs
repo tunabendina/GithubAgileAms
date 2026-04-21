@@ -17,7 +17,8 @@ public class PlayerCharacter : MonoBehaviour
         if (!_isMoving)
             return;
 
-        // Move towards the target
+        // Move towards the target.
+        // This is a temporary implementation and should be replacing with bike movement
         transform.position = Vector3.MoveTowards(
             transform.position,
             _targetPosition,

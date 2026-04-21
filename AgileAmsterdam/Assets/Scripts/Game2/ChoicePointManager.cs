@@ -8,7 +8,7 @@ public class ChoicePointManager : MonoBehaviour
 
     public event Action<ChoicePoint> OnChoicePointReached;
 
-    private Dictionary<string, ChoicePoint> _choicePoints = new Dictionary<string, ChoicePoint>();
+    private Dictionary<string, ChoicePoint> _choicePoints = new ();
 
     private void Awake()
     {
