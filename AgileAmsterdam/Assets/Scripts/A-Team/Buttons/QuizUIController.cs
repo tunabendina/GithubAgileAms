@@ -6,31 +6,34 @@ using UnityEngine.UIElements;
 
 public class QuizUIController : MonoBehaviour
 {
+    public static QuizUIController _instance;
+
     [SerializeField] private QuestionSetupJSON _questionSetupScript;
-    [SerializeField] private List<AnswerButton> _answerButtonScripts;
+    [SerializeField] private UIDocument uiDocument;
+    [SerializeField] private TestStart testStartNetwork; // Drag your TestStart script here in the Inspector!
+
+    private List<AnswerButton> _answerButtonScripts;
     private ProgressBar _progressBar;
     private Image _correctCheckMark;
     private Image _incorrectXMark;
     private Label _questionLabel;
     private Label _scoreLabel;
-    private UIDocument _mainUIDocument;
     private VisualElement _root;
     private List<Button> uiButtons;
     public VisualElement _startScreen;
     private Button _startButton;
     private VisualElement _gameScreen;
-    private Button _startHostButton;
-    private Button _startClientButton;
     private VisualElement _waitingRoot;
     private Label _waitingLabel;
     public Label _assignedTeamLabel;
 
     [SerializeField] UIDocument _progressBarUI;
-    public static QuizUIController _instance;
     private TimerController _timerController;
 
     private TextField _joinCodeInputField;
-    public Label _hostJoinCodeDisplay; // Add a Label to your GameScreen/StartScreen to show the host their code!
+    private Button _joinButton;
+    private Button _hostButton;
+    private Label _codeDisplayLabel; // to show the code to the host
 
     private void Awake()
     {
@@ -44,35 +47,32 @@ public class QuizUIController : MonoBehaviour
             _instance = this;
         }
 
-        _mainUIDocument = GetComponent<UIDocument>();
-        _root = _mainUIDocument.rootVisualElement;
+        _root = uiDocument.rootVisualElement;
         _gameScreen = _root.Q<VisualElement>("GameScreen");
         _waitingRoot = _root.Q<VisualElement>("WaitingScreen");
         _startScreen = _root.Q<VisualElement>("StartScreen");
         _startButton = _startScreen.Q<Button>("StartButton");
-        _startHostButton = _startScreen.Q<Button>("StartHostButton");
-        _startClientButton = _startScreen.Q<Button>("StartClientButton");
         _assignedTeamLabel = _gameScreen.Q<Label>("TeamLabel");
 
         _startButton.style.display = DisplayStyle.None;
         _startButton.clicked += GameManager._instance.StartGame;
 
         // Grab the input field (used to be IPInputField, let's rename it inside UI Builder if you want)
-        _joinCodeInputField = _startScreen.Q<TextField>("IPInputField");
+        _joinCodeInputField = _startScreen.Q<TextField>("joinCodeInputField");
 
         // Example: A label you can put at the top of the screen to say "Room Code: XXXXXX"
-        _hostJoinCodeDisplay = _root.Q<Label>("RoomCodeLabel");
-        if (_hostJoinCodeDisplay != null)
-            _hostJoinCodeDisplay.text = "";
+        _codeDisplayLabel = _root.Q<Label>("RoomCodeLabel");
+        if (_codeDisplayLabel != null)
+            _codeDisplayLabel.text = "";
 
         var starter = FindFirstObjectByType<TestStart>();
-        _startHostButton.clicked += () =>
+        _hostButton.clicked += () =>
         {
             _startButton.style.display = DisplayStyle.Flex;
             starter.StartHost(); // Starts the Relay cloud setup!
         };
 
-        _startClientButton.clicked += () =>
+        _joinButton.clicked += () =>
         {
             _startButton.style.display = DisplayStyle.None;
 
@@ -117,6 +117,33 @@ public class QuizUIController : MonoBehaviour
         _timerController = FindFirstObjectByType<TimerController>();
 
         _waitingLabel = _waitingRoot.Q<Label>("WaitingLabel");
+    }
+
+    private void OnEnable()
+    {
+        // 1. Find the elements by their names in UI Builder
+        _joinCodeInputField = _root.Q<TextField>("JoinCodeInput");
+        _joinButton = _root.Q<Button>("JoinButton");
+        _hostButton = _root.Q<Button>("HostButton");
+        _codeDisplayLabel = _root.Q<Label>("CodeDisplayLabel");
+
+        // 2. Bind the UI clicks to the network script
+        if (_hostButton != null)
+        {
+            _hostButton.clicked += () => testStartNetwork.StartHost();
+        }
+
+        if (_joinButton != null)
+        {
+            _joinButton.clicked += OnJoinClicked;
+        }
+    }
+
+    private void OnDisable()
+    {
+        // Unbind to prevent errors if the UI is destroyed
+        if (_hostButton != null) _hostButton.clicked -= testStartNetwork.StartHost;
+        if (_joinButton != null) _joinButton.clicked -= OnJoinClicked;
     }
 
     public void ProgressBarUpdate()
@@ -207,9 +234,26 @@ public class QuizUIController : MonoBehaviour
     // Call this from TestStart to show the Host what the magic code is
     public void ShowJoinCode(string code)
     {
-        if (_hostJoinCodeDisplay != null)
+        if (_codeDisplayLabel != null)
         {
-            _hostJoinCodeDisplay.text = "ROOM CODE: " + code;
+            _codeDisplayLabel.text = "Share this code: " + code;
+        }
+    }
+
+    // 3. THIS IS WHERE YOU USE THE TEXT FIELD
+    private void OnJoinClicked()
+    {
+        if (_joinCodeInputField != null && !string.IsNullOrEmpty(_joinCodeInputField.value))
+        {
+            // Read what the player typed in UI Toolkit
+            string typedCode = _joinCodeInputField.value;
+
+            // Pass it into your TestStart script!
+            testStartNetwork.StartClient(typedCode);
+        }
+        else
+        {
+            Debug.LogWarning("Player clicked join but the text field was empty!");
         }
     }
 }
