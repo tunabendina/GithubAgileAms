@@ -1133,12 +1133,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::QuizUIController
   _questionSetupScript: {fileID: 1354576698}
-  _answerButtonScripts:
-  - {fileID: 1158427918}
-  - {fileID: 934899141}
-  - {fileID: 245677022}
-  - {fileID: 258072215}
-  - {fileID: 642421154}
+  testStartNetwork: {fileID: 1449989838}
   _progressBarUI: {fileID: 516907285}
 --- !u!114 &1354576700
 MonoBehaviour:

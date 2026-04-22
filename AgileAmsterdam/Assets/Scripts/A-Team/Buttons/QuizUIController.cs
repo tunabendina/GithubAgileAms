@@ -9,7 +9,7 @@ public class QuizUIController : MonoBehaviour
     public static QuizUIController _instance;
 
     [SerializeField] private QuestionSetupJSON _questionSetupScript;
-    [SerializeField] private UIDocument uiDocument;
+
     [SerializeField] private TestStart testStartNetwork; // Drag your TestStart script here in the Inspector!
 
     private List<AnswerButton> _answerButtonScripts;
@@ -47,13 +47,16 @@ public class QuizUIController : MonoBehaviour
             _instance = this;
         }
 
-        _root = uiDocument.rootVisualElement;
+        _root = GetComponent<UIDocument>().rootVisualElement;
         _gameScreen = _root.Q<VisualElement>("GameScreen");
         _waitingRoot = _root.Q<VisualElement>("WaitingScreen");
         _startScreen = _root.Q<VisualElement>("StartScreen");
         _startButton = _startScreen.Q<Button>("StartButton");
         _assignedTeamLabel = _gameScreen.Q<Label>("TeamLabel");
-
+        _joinCodeInputField = _root.Q<TextField>("JoinCodeInput");
+        _joinButton = _root.Q<Button>("JoinButton");
+        _hostButton = _root.Q<Button>("HostButton");
+        _codeDisplayLabel = _root.Q<Label>("CodeDisplayLabel");
         _startButton.style.display = DisplayStyle.None;
         _startButton.clicked += GameManager._instance.StartGame;
 
@@ -66,12 +69,14 @@ public class QuizUIController : MonoBehaviour
             _codeDisplayLabel.text = "";
 
         var starter = FindFirstObjectByType<TestStart>();
+        _hostButton.clicked += () => testStartNetwork.StartHost();
         _hostButton.clicked += () =>
         {
             _startButton.style.display = DisplayStyle.Flex;
             starter.StartHost(); // Starts the Relay cloud setup!
         };
 
+        _joinButton.clicked += OnJoinClicked;
         _joinButton.clicked += () =>
         {
             _startButton.style.display = DisplayStyle.None;
@@ -119,32 +124,6 @@ public class QuizUIController : MonoBehaviour
         _waitingLabel = _waitingRoot.Q<Label>("WaitingLabel");
     }
 
-    private void OnEnable()
-    {
-        // 1. Find the elements by their names in UI Builder
-        _joinCodeInputField = _root.Q<TextField>("JoinCodeInput");
-        _joinButton = _root.Q<Button>("JoinButton");
-        _hostButton = _root.Q<Button>("HostButton");
-        _codeDisplayLabel = _root.Q<Label>("CodeDisplayLabel");
-
-        // 2. Bind the UI clicks to the network script
-        if (_hostButton != null)
-        {
-            _hostButton.clicked += () => testStartNetwork.StartHost();
-        }
-
-        if (_joinButton != null)
-        {
-            _joinButton.clicked += OnJoinClicked;
-        }
-    }
-
-    private void OnDisable()
-    {
-        // Unbind to prevent errors if the UI is destroyed
-        if (_hostButton != null) _hostButton.clicked -= testStartNetwork.StartHost;
-        if (_joinButton != null) _joinButton.clicked -= OnJoinClicked;
-    }
 
     public void ProgressBarUpdate()
     {
