@@ -16,7 +16,7 @@ public class QuestionSetupJSON : MonoBehaviour
 
     private List<QuestionJSON> _questions;
 
-    [SerializeField] private int currentQuestionIndex = 1;
+    [SerializeField] private int _currentQuestionIndex = 1;
     private bool _isQuizFinished = false;
 
     public void Initialize(Label questionLabelElement)
@@ -54,7 +54,6 @@ public class QuestionSetupJSON : MonoBehaviour
         {   
             if (_isQuizFinished)
             {
-                // Print both team scores instead of the old single _score
                 _questionLabel.text = $"Quiz geëindigd!\nTeam 1 Score: {GameManager._instance.team1Score}\nTeam 2 Score: {GameManager._instance.team2Score}";
                 return;
             }
@@ -89,9 +88,9 @@ public class QuestionSetupJSON : MonoBehaviour
             return;
         }
 
-        currentQuestionIndex++;
+        _currentQuestionIndex++;
 
-        if (currentQuestionIndex > GameManager._instance._amountOfQuestions)
+        if (_currentQuestionIndex > GameManager._instance._amountOfQuestions)
         {
             _isQuizFinished = true;
 

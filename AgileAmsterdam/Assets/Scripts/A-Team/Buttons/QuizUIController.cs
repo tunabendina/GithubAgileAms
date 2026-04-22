@@ -10,7 +10,7 @@ public class QuizUIController : MonoBehaviour
 
     [SerializeField] private QuestionSetupJSON _questionSetupScript;
 
-    [SerializeField] private TestStart testStartNetwork; // Drag your TestStart script here in the Inspector!
+    [SerializeField] private TestStart _testStartNetwork;
 
     [SerializeField] private List<AnswerButton> _answerButtonScripts;
     private ProgressBar _progressBar;
@@ -33,7 +33,7 @@ public class QuizUIController : MonoBehaviour
     private TextField _joinCodeInputField;
     private Button _joinButton;
     private Button _hostButton;
-    private Label _codeDisplayLabel; // to show the code to the host
+    private Label _codeDisplayLabel;
 
     private void Awake()
     {
@@ -56,10 +56,8 @@ public class QuizUIController : MonoBehaviour
         _joinCodeInputField = _startScreen.Q<TextField>("JoinCodeInput");
         _joinButton = _root.Q<Button>("JoinButton");
         _hostButton = _root.Q<Button>("HostButton");
-        _codeDisplayLabel = _root.Q<Label>("CodeDisplayLabel");
         _startButton.style.display = DisplayStyle.None;
         _startButton.clicked += GameManager._instance.StartGame;
-
 
         uiButtons = new List<Button>
         {
@@ -79,35 +77,25 @@ public class QuizUIController : MonoBehaviour
             }
         }
 
-        // Example: A label you can put at the top of the screen to say "Room Code: XXXXXX"
+        //To Do
         _codeDisplayLabel = _root.Q<Label>("RoomCodeLabel");
         if (_codeDisplayLabel != null)
             _codeDisplayLabel.text = "";
 
-        var starter = FindFirstObjectByType<TestStart>();
         _hostButton.clicked += () =>
         {
-
             _startButton.style.display = DisplayStyle.Flex;
             _joinButton.style.display = DisplayStyle.None;
             _joinCodeInputField.style.display = DisplayStyle.None;
-            starter.StartHost(); // Starts the Relay cloud setup!
+
+            _testStartNetwork.StartHost();
         };
 
 
         _joinButton.clicked += () =>
         {
-            _joinButton.clicked += OnJoinClicked;
-
-
-            // Read the text, remove any accidental spaces before or after
-            string joinCode = _joinCodeInputField.value.Trim();
-
-
+            OnJoinClicked();
             _startButton.style.display = DisplayStyle.None;
-
-            // Connect using the joined code!
-            starter.StartClient(joinCode);
         };
 
 
@@ -117,11 +105,12 @@ public class QuizUIController : MonoBehaviour
             _questionSetupScript.Initialize(_questionLabel);
         }
 
-
+        //Setup the check and x marks and score label
         _correctCheckMark = _root.Q<Image>("CorrectImage");
         _incorrectXMark = _root.Q<Image>("WrongImage");
         _scoreLabel = _root.Q<Label>("ScoreLabel");
 
+        //Setup the progress bar    
         _progressBar = _progressBarUI.rootVisualElement.Q<ProgressBar>("QuestionProgress");
         _progressBar.lowValue = 1;
         _progressBar.highValue = GameManager._instance._amountOfQuestions;
@@ -178,7 +167,6 @@ public class QuizUIController : MonoBehaviour
     {
         if (_scoreLabel != null)
         {
-            // Show scores for both teams
             _scoreLabel.text = $"Team 1 Score: {GameManager._instance.team1Score} | Team 2 Score: {GameManager._instance.team2Score}";
         }
     }
@@ -200,14 +188,12 @@ public class QuizUIController : MonoBehaviour
         _gameScreen.style.display = DisplayStyle.None;
         _waitingRoot.style.display = DisplayStyle.Flex;
 
-        // Update the label text 
         if (_waitingLabel != null && assignedTeamNumber > 0)
         {
             _waitingLabel.text = $"U zit in team {assignedTeamNumber}.\n Wachten op uw teamgenoot om te antwoorden...";
         }
     }
 
-    // Add this public method to toggle the game screen on
     public void ShowGameScreen()
     {
         _gameScreen.style.display = DisplayStyle.Flex;
@@ -220,25 +206,21 @@ public class QuizUIController : MonoBehaviour
         _waitingRoot.style.display = DisplayStyle.None;
     }
 
-    // Call this from TestStart to show the Host what the magic code is
     public void ShowJoinCode(string code)
     {
         if (_codeDisplayLabel != null)
         {
-            _codeDisplayLabel.text = "Share this code: " + code;
+            _codeDisplayLabel.text = "Deel deze code: " + code;
         }
     }
 
-    // 3. THIS IS WHERE YOU USE THE TEXT FIELD
     private void OnJoinClicked()
     {
         if (_joinCodeInputField != null && !string.IsNullOrEmpty(_joinCodeInputField.value))
         {
-            // Read what the player typed in UI Toolkit
             string typedCode = _joinCodeInputField.value;
 
-            // Pass it into your TestStart script!
-            testStartNetwork.StartClient(typedCode);
+            _testStartNetwork.StartClient(typedCode);
         }
         else
         {

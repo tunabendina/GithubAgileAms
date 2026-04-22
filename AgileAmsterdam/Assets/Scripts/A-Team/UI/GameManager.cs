@@ -5,7 +5,7 @@ using FishNet.Object.Synchronizing;
 using System.Collections;
 using System.Collections.Generic;
 using FishNet;
-using FishNet.Connection; // Needed for passing NetworkConnection
+using FishNet.Connection;
 
 public class GameManager : NetworkBehaviour
 {
@@ -15,14 +15,13 @@ public class GameManager : NetworkBehaviour
     public int team2Score;
     public int _amountOfQuestions = 4;
 
-    private readonly SyncVar<bool> gameStarted = new SyncVar<bool>(false);
+    private readonly SyncVar<bool> _gameStarted = new SyncVar<bool>(false);
     
     // Track 2 active players, one per team
-    private readonly SyncVar<int> activePlayerTeam1Id = new SyncVar<int>(-1);
-    private readonly SyncVar<int> activePlayerTeam2Id = new SyncVar<int>(-1);
+    private readonly SyncVar<int> _activePlayerTeam1Id = new SyncVar<int>(-1);
+    private readonly SyncVar<int> _activePlayerTeam2Id = new SyncVar<int>(-1);
 
-    // Change this from a regular Dictionary to a SyncDictionary!
-    private readonly SyncDictionary<int, int> playerTeams = new SyncDictionary<int, int>();
+    private readonly SyncDictionary<int, int> _playerTeams = new SyncDictionary<int, int>();
 
     private void Awake()
     {
@@ -38,41 +37,41 @@ public class GameManager : NetworkBehaviour
 
         List<int> team1 = new List<int>();
         List<int> team2 = new List<int>();
-        playerTeams.Clear(); // reset teams
+        _playerTeams.Clear(); // reset teams
 
         // Alternate assigning players to Team 1 and Team 2
         bool flipTeam = false;
 
-        foreach (var conn in InstanceFinder.ServerManager.Clients.Values)
+        foreach (NetworkConnection conn in InstanceFinder.ServerManager.Clients.Values)
         {
             // Skip the Host connection
-            if (InstanceFinder.ClientManager.Connection != null && conn.ClientId == InstanceFinder.ClientManager.Connection.ClientId)
+            if (conn == LocalConnection)
                 continue;
 
             if (flipTeam) 
             {
                 team2.Add(conn.ClientId);
-                playerTeams[conn.ClientId] = 2; // Save mapping for score checks later
+                _playerTeams[conn.ClientId] = 2; 
             }
             else 
             {
                 team1.Add(conn.ClientId);
-                playerTeams[conn.ClientId] = 1;
+                _playerTeams[conn.ClientId] = 1;
             }
             flipTeam = !flipTeam; // Swap team assignment for the next client
         }
 
         // Pick one random active player for each team
-        if (team1.Count > 0) activePlayerTeam1Id.Value = team1[Random.Range(0, team1.Count)];
-        if (team2.Count > 0) activePlayerTeam2Id.Value = team2[Random.Range(0, team2.Count)];
+        if (team1.Count > 0) _activePlayerTeam1Id.Value = team1[Random.Range(0, team1.Count)];
+        if (team2.Count > 0) _activePlayerTeam2Id.Value = team2[Random.Range(0, team2.Count)];
 
-        gameStarted.Value = true;
+        _gameStarted.Value = true;
         
         StartCoroutine(ApplyGameStart());
     }
 
-    private void OnEnable() => gameStarted.OnChange += OnGameStartedChanged;
-    private void OnDisable() => gameStarted.OnChange -= OnGameStartedChanged;
+    private void OnEnable() => _gameStarted.OnChange += OnGameStartedChanged;
+    private void OnDisable() => _gameStarted.OnChange -= OnGameStartedChanged;
 
     private void OnGameStartedChanged(bool prev, bool next, bool asServer)
     {
@@ -82,55 +81,47 @@ public class GameManager : NetworkBehaviour
 
     private IEnumerator ApplyGameStart()
     {
-        // wait 1 frame so UI Toolkit is ready
-        yield return null;
+        yield return new WaitForEndOfFrame();
         Debug.Log("Game started on client");
 
         if (QuizUIController._instance != null)
         {
-            // First hide the start screen sync logic
             QuizUIController._instance._startScreen.style.display = DisplayStyle.None;
             
-            // Prevent the Host/Server from seeing any game or waiting UI
+            
             if (IsServerInitialized)
             {
-                // Host literally sees nothing
                 QuizUIController._instance.HideAllScreens();
             }
             else
             {
                 int myId = InstanceFinder.ClientManager.Connection.ClientId;
 
-                // Map out what team the current player is on using the SyncDictionary
                 int myTeam = 0;
-                if (playerTeams.ContainsKey(myId))
+                if (_playerTeams.ContainsKey(myId))
                 {
-                    myTeam = playerTeams[myId];
+                    myTeam = _playerTeams[myId];
                 }
 
-                // Show the game UI if this client is the active player for EITHER team
-                if (myId == activePlayerTeam1Id.Value || myId == activePlayerTeam2Id.Value)
+                if (myId == _activePlayerTeam1Id.Value || myId == _activePlayerTeam2Id.Value)
                 {
                     QuizUIController._instance._assignedTeamLabel.text = $"U zit in team {myTeam}";
                     QuizUIController._instance.ShowGameScreen();
                 }
                 else
                 {
-                    // Pass the team number to the waiting screen!
                     QuizUIController._instance.ShowWaitingScreen(myTeam);
                 }
             }
         }
     }
 
-    // Server score handler takes 'NetworkConnection' as a parameter automatically populated by FishNet
     [ServerRpc(RequireOwnership = false)]
     public void ServerAddScore(NetworkConnection caller = null)
     {
         if (caller == null) return;
 
-        // Check which team the caller is assigned to
-        if (playerTeams.TryGetValue(caller.ClientId, out int team))
+        if (_playerTeams.TryGetValue(caller.ClientId, out int team))
         {
             if (team == 1) team1Score++;
             else if (team == 2) team2Score++;
@@ -151,11 +142,10 @@ public class GameManager : NetworkBehaviour
         }
     }
     
-    public bool IsGameStarted() => gameStarted.Value;
+    public bool IsGameStarted() => _gameStarted.Value;
 
-    // Check if the given client ID is the active player for either Team 1 or Team 2
     public bool IsActivePlayer(int clientId)
     {
-        return clientId == activePlayerTeam1Id.Value || clientId == activePlayerTeam2Id.Value;
+        return clientId == _activePlayerTeam1Id.Value || clientId == _activePlayerTeam2Id.Value;
     }
 }

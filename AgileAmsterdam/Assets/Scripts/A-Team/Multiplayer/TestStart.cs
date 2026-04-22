@@ -7,7 +7,8 @@ using Unity.Services.Relay;
 using Unity.Services.Relay.Models;
 using Unity.Networking.Transport.Relay;
 using FishNet.Transporting;
-using System; // Needed for RelayServerData
+using System;
+using FishNet.Transporting.UTP;
 
 public class TestStart : MonoBehaviour
 {
@@ -15,14 +16,11 @@ public class TestStart : MonoBehaviour
     {
         try
         {
-            // 1. Initialize Unity Services
             await UnityServices.InitializeAsync();
 
-            // 2. Authenticate the player anonymously
             if (!AuthenticationService.Instance.IsSignedIn)
             {
                 await AuthenticationService.Instance.SignInAnonymouslyAsync();
-                Debug.Log("Signed into Unity Cloud Automatically.");
             }
         }
         catch (System.Exception e)
@@ -35,25 +33,18 @@ public class TestStart : MonoBehaviour
     {
         try
         {
-            Debug.Log("Starting Relay Setup...");
-            // Request a Relay server that supports 4 players (Host + 3 Clients)
-            Allocation allocation = await RelayService.Instance.CreateAllocationAsync(51);
 
-            // Get the Join Code to share with friends
-            string joinCode = await RelayService.Instance.GetJoinCodeAsync(allocation.AllocationId);
-            Debug.Log("HOST JOIN CODE: " + joinCode);
+            Allocation _allocation = await RelayService.Instance.CreateAllocationAsync(51);
 
-            // Tell Quiz U.I. to show the code to the host!
-            QuizUIController._instance.ShowJoinCode(joinCode);
+            string _joinCode = await RelayService.Instance.GetJoinCodeAsync(_allocation.AllocationId);
+            Debug.Log("HOST JOIN CODE: " + _joinCode);
 
-            // Pass the cloud routing data into FishNet using reflection safely
-            RelayServerData relayServerData = new RelayServerData(allocation, "dtls");
+            QuizUIController._instance.ShowJoinCode(_joinCode);
+
+            RelayServerData relayServerData = new RelayServerData(_allocation, "dtls");
             
-            // Note: Since new versions differ, setting Relay data relies on finding 
-            // the active transport that implements the Relay configuration.
             SetRelayData(relayServerData);
 
-            // Start the actual game!
             InstanceFinder.ServerManager.StartConnection();
             InstanceFinder.ClientManager.StartConnection();
         }
@@ -63,20 +54,15 @@ public class TestStart : MonoBehaviour
         }
     }
 
-    public async void StartClient(string joinCode)
+    public async void StartClient(string _joinCode)
     {
         try
         {
-            Debug.Log("Joining with code: " + joinCode);
-            
-            // Ask Unity cloud to connect us securely using the Join Code
-            JoinAllocation joinAllocation = await RelayService.Instance.JoinAllocationAsync(joinCode);
+            JoinAllocation _joinAllocation = await RelayService.Instance.JoinAllocationAsync(_joinCode);
 
-            // Pass the cloud routing data into FishNet
-            RelayServerData relayServerData = new RelayServerData(joinAllocation, "dtls");
-            SetRelayData(relayServerData);
+            RelayServerData _relayServerData = new RelayServerData(_joinAllocation, "dtls");
+            SetRelayData(_relayServerData);
 
-            // Start FishNet Client
             InstanceFinder.ClientManager.StartConnection();
         }
         catch (RelayServiceException e)
@@ -85,31 +71,17 @@ public class TestStart : MonoBehaviour
         }
     }
 
-    // Helper method to pass the relay data dynamically into FishNet's active transport
-    private void SetRelayData(RelayServerData relayServerData)
+    private void SetRelayData(RelayServerData _relayServerData)
     {
-        Transport transport = InstanceFinder.TransportManager.Transport;
-        
-        if (transport != null)
+        Transport _transport = InstanceFinder.TransportManager.Transport;
+
+        if (_transport is UnityTransport utp)
         {
-            Type type = transport.GetType();
-            
-            // FIX: Explicitly tell Reflection to look for the method that takes exactly ONE parameter of type 'RelayServerData'
-            System.Reflection.MethodInfo method = type.GetMethod("SetRelayServerData", new Type[] { typeof(RelayServerData) });
-            
-            if (method != null)
-            {
-                method.Invoke(transport, new object[] { relayServerData });
-                Debug.Log("Relay data successfully injected into FishNet Transport.");
-            }
-            else
-            {
-                Debug.LogError($"The active transport '{transport.name}' does not support Unity Relay! You need a Unity Transport (UTP) mapped in FishNet.");
-            }
+            utp.SetRelayServerData(_relayServerData);
         }
         else
         {
-            Debug.LogError("No active transport found in FishNet.");
+            Debug.LogError("Active transport is not UnityTransport. Relay requires UnityTransport.");
         }
     }
 }

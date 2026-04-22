@@ -47,7 +47,6 @@ public class TimerController : MonoBehaviour
         _ring.style.top = 10;    
         _ring.style.right = 10;   
         
-        // Hide the ring by default so it doesn't show up early on the Host
         _ring.style.display = DisplayStyle.None;
     }
 
@@ -55,12 +54,6 @@ public class TimerController : MonoBehaviour
 
     public void StartTimer()
     {
-        // Prevent the timer from running on the Host/Server instance
-        if (InstanceFinder.IsServerStarted)
-        {
-            return;
-        }
-
         if (timerRoutine != null)
             StopCoroutine(timerRoutine);
 
@@ -69,19 +62,11 @@ public class TimerController : MonoBehaviour
 
     private IEnumerator TimerRoutine()
     {
-        // Wait until the Host actually starts the game
         while (GameManager._instance == null || !GameManager._instance.IsGameStarted())
         {
             yield return null;
         }
 
-        // Safety check: Ensure we actually have a connection
-        if (InstanceFinder.ClientManager.Connection == null)
-        {
-            yield break;
-        }
-
-        // If you are NOT the actively chosen player for either team, permanently exit the timer update
         if (!GameManager._instance.IsActivePlayer(InstanceFinder.ClientManager.Connection.ClientId))
         {
             yield break;
