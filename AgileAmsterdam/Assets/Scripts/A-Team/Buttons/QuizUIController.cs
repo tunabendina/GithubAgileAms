@@ -29,7 +29,8 @@ public class QuizUIController : MonoBehaviour
     public static QuizUIController _instance;
     private TimerController _timerController;
 
-
+    private TextField _joinCodeInputField;
+    public Label _hostJoinCodeDisplay; // Add a Label to your GameScreen/StartScreen to show the host their code!
 
     private void Awake()
     {
@@ -55,18 +56,28 @@ public class QuizUIController : MonoBehaviour
 
         _startButton.style.display = DisplayStyle.None;
         _startButton.clicked += GameManager._instance.StartGame;
-        
+
+        // Grab the input field (used to be IPInputField, let's rename it inside UI Builder if you want)
+        _joinCodeInputField = _startScreen.Q<TextField>("IPInputField");
+
+        // Example: A label you can put at the top of the screen to say "Room Code: XXXXXX"
+        _hostJoinCodeDisplay = _root.Q<Label>("RoomCodeLabel");
+        if (_hostJoinCodeDisplay != null)
+            _hostJoinCodeDisplay.text = "";
+
         var starter = FindFirstObjectByType<TestStart>();
         _startHostButton.clicked += () =>
         {
             _startButton.style.display = DisplayStyle.Flex;
-            starter.StartHost();
+            starter.StartHost(); // Starts the Relay cloud setup!
         };
 
         _startClientButton.clicked += () =>
         {
             _startButton.style.display = DisplayStyle.None;
-            starter.StartClient();
+
+            string joinCode = _joinCodeInputField != null ? _joinCodeInputField.value : "";
+            starter.StartClient(joinCode); // Connect via Relay Setup!
         };
 
 
@@ -105,45 +116,45 @@ public class QuizUIController : MonoBehaviour
 
         _timerController = FindFirstObjectByType<TimerController>();
 
-        _waitingLabel = _waitingRoot.Q<Label>("WaitingLabel"); 
+        _waitingLabel = _waitingRoot.Q<Label>("WaitingLabel");
     }
 
     public void ProgressBarUpdate()
     {
-       if (_progressBar != null)
+        if (_progressBar != null)
         {
             _progressBar.value += 1;
 
             _progressBar.title = $"{_progressBar.value} / {GameManager._instance._amountOfQuestions}";
         }
     }
-    
+
     public IEnumerator ShowMark(bool correct)
     {
         if (correct)
         {
             if (_correctCheckMark != null)
             {
-                _questionLabel.visible = false; 
+                _questionLabel.visible = false;
                 _correctCheckMark.style.visibility = Visibility.Visible;
-                
+
                 yield return new WaitForSeconds(1f);
-                
-                _correctCheckMark.style.visibility = Visibility.Hidden; 
-                _questionLabel.visible = true; 
+
+                _correctCheckMark.style.visibility = Visibility.Hidden;
+                _questionLabel.visible = true;
             }
         }
         else
         {
             if (_incorrectXMark != null)
             {
-                _questionLabel.visible = false; 
-                _incorrectXMark.style.visibility = Visibility.Visible; 
-                
+                _questionLabel.visible = false;
+                _incorrectXMark.style.visibility = Visibility.Visible;
+
                 yield return new WaitForSeconds(1f);
-                
-                _incorrectXMark.style.visibility = Visibility.Hidden; 
-                _questionLabel.visible = true; 
+
+                _incorrectXMark.style.visibility = Visibility.Hidden;
+                _questionLabel.visible = true;
             }
         }
     }
@@ -158,11 +169,11 @@ public class QuizUIController : MonoBehaviour
     }
 
     public void TurnOffGame()
-    {        
+    {
         if (_timerController != null)
             _timerController.StopTimer();
 
-        foreach(var button in uiButtons)
+        foreach (var button in uiButtons)
         {
             if (button != null)
                 button.style.visibility = Visibility.Hidden;
@@ -191,6 +202,15 @@ public class QuizUIController : MonoBehaviour
     {
         _gameScreen.style.display = DisplayStyle.None;
         _waitingRoot.style.display = DisplayStyle.None;
+    }
+
+    // Call this from TestStart to show the Host what the magic code is
+    public void ShowJoinCode(string code)
+    {
+        if (_hostJoinCodeDisplay != null)
+        {
+            _hostJoinCodeDisplay.text = "ROOM CODE: " + code;
+        }
     }
 }
 
