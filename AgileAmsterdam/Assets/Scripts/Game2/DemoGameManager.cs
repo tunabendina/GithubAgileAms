@@ -34,7 +34,7 @@ public class DemoGameManager : MonoBehaviour
         
         for (int i = 0; i < choicePoint.PathOptions.Count; i++)
         {
-            Debug.Log($"Press {i + 1}: {choicePoint.PathOptions[i].optionName}");
+            Debug.Log($"Press {i + 1}: {choicePoint.PathOptions[i].targetPoint.ChoicePointName}");
         }
     }
 
@@ -57,9 +57,9 @@ public class DemoGameManager : MonoBehaviour
     private void ExecuteChoice(int choiceIndex)
     {
         var option = _currentChoicePoint.PathOptions[choiceIndex];
-        Debug.Log($"Moving to: {option.optionName}");
+        Debug.Log($"Moving to: {option.targetPoint.ChoicePointName}");
 
-        Vector3 targetPos = option.targetPoint.position;
+        Vector3 targetPos = option.targetPoint.transform.position;
         ICommand moveCommand = new MoveCommand(_player, targetPos);
         Debug.Log($"MoveCommand created successfully: {moveCommand != null}");
         moveCommand.Execute();

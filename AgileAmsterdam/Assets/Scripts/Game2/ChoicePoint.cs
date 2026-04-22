@@ -10,9 +10,8 @@ public class ChoicePoint : MonoBehaviour
     [System.Serializable]
     public class PathOption
     {
-        public string optionName;
-        public Transform targetPoint;
-        public string description;
+        public ChoicePoint targetPoint;
+        public Direction direction;
     }
 
     public string ChoicePointName => _choicePointName;
