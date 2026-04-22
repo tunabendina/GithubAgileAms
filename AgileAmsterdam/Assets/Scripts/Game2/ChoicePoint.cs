@@ -5,6 +5,7 @@ public class ChoicePoint : MonoBehaviour
 {
     [SerializeField] private string _choicePointName;
     [SerializeField] private List<PathOption> _pathOptions = new ();
+    [SerializeField] private float _gizmoRadius = 1f;
     private bool _hasBeenVisited = false;
 
     [System.Serializable]
@@ -38,6 +39,6 @@ public class ChoicePoint : MonoBehaviour
     private void OnDrawGizmosSelected()
     {
         Gizmos.color = Color.cyan;
-        Gizmos.DrawWireSphere(transform.position, 1f);
+        Gizmos.DrawWireSphere(transform.position, _gizmoRadius);
     }
 }
