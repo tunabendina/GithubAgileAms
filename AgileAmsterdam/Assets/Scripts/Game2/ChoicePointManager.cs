@@ -39,11 +39,5 @@ public class ChoicePointManager : MonoBehaviour
         OnChoicePointReached?.Invoke(choicePoint);
     }
 
-    public void ResetAllChoicePoints()
-    {
-        foreach (var point in _choicePoints.Values)
-        {
-            point.ResetVisit();
-        }
-    }
+
 }
