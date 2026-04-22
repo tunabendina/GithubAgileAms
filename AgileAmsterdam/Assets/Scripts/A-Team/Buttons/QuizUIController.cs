@@ -53,15 +53,13 @@ public class QuizUIController : MonoBehaviour
         _startScreen = _root.Q<VisualElement>("StartScreen");
         _startButton = _startScreen.Q<Button>("StartButton");
         _assignedTeamLabel = _gameScreen.Q<Label>("TeamLabel");
-        _joinCodeInputField = _root.Q<TextField>("JoinCodeInput");
+        _joinCodeInputField = _startScreen.Q<TextField>("JoinCodeInput");
         _joinButton = _root.Q<Button>("JoinButton");
         _hostButton = _root.Q<Button>("HostButton");
         _codeDisplayLabel = _root.Q<Label>("CodeDisplayLabel");
         _startButton.style.display = DisplayStyle.None;
         _startButton.clicked += GameManager._instance.StartGame;
 
-        // Grab the input field (used to be IPInputField, let's rename it inside UI Builder if you want)
-        _joinCodeInputField = _startScreen.Q<TextField>("joinCodeInputField");
 
         // Example: A label you can put at the top of the screen to say "Room Code: XXXXXX"
         _codeDisplayLabel = _root.Q<Label>("RoomCodeLabel");
@@ -79,10 +77,30 @@ public class QuizUIController : MonoBehaviour
         _joinButton.clicked += OnJoinClicked;
         _joinButton.clicked += () =>
         {
+            //_startButton.style.display = DisplayStyle.None;
+
+            //string joinCode = _joinCodeInputField != null ? _joinCodeInputField.value : "";
+            //starter.StartClient(joinCode); // Connect via Relay Setup!
+
+            if (_joinCodeInputField == null)
+            {
+                Debug.LogError("ERROR: Could not find the text field named 'IPInputField' in the UI!");
+                return;
+            }
+
+            // Read the text, remove any accidental spaces before or after
+            string joinCode = _joinCodeInputField.value.Trim();
+
+            if (string.IsNullOrEmpty(joinCode))
+            {
+                Debug.LogWarning("You must type a code first before clicking Join!");
+                return;
+            }
+
             _startButton.style.display = DisplayStyle.None;
 
-            string joinCode = _joinCodeInputField != null ? _joinCodeInputField.value : "";
-            starter.StartClient(joinCode); // Connect via Relay Setup!
+            // Connect using the joined code!
+            starter.StartClient(joinCode);
         };
 
 
