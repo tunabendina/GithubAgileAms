@@ -87,7 +87,10 @@ public class QuizUIController : MonoBehaviour
         var starter = FindFirstObjectByType<TestStart>();
         _hostButton.clicked += () =>
         {
+
             _startButton.style.display = DisplayStyle.Flex;
+            _joinButton.style.display = DisplayStyle.None;
+            _joinCodeInputField.style.display = DisplayStyle.None;
             starter.StartHost(); // Starts the Relay cloud setup!
         };
 
@@ -95,25 +98,11 @@ public class QuizUIController : MonoBehaviour
         _joinButton.clicked += () =>
         {
             _joinButton.clicked += OnJoinClicked;
-            //_startButton.style.display = DisplayStyle.None;
 
-            //string joinCode = _joinCodeInputField != null ? _joinCodeInputField.value : "";
-            //starter.StartClient(joinCode); // Connect via Relay Setup!
-
-            if (_joinCodeInputField == null)
-            {
-                Debug.LogError("ERROR: Could not find the text field named 'IPInputField' in the UI!");
-                return;
-            }
 
             // Read the text, remove any accidental spaces before or after
             string joinCode = _joinCodeInputField.value.Trim();
 
-            if (string.IsNullOrEmpty(joinCode))
-            {
-                Debug.LogWarning("You must type a code first before clicking Join!");
-                return;
-            }
 
             _startButton.style.display = DisplayStyle.None;
 
