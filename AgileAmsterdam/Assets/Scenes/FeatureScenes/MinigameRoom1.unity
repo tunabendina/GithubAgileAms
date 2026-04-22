@@ -949,8 +949,8 @@ GameObject:
   m_Component:
   - component: {fileID: 1167556895}
   - component: {fileID: 1167556894}
-  - component: {fileID: 1167556896}
   - component: {fileID: 1167556897}
+  - component: {fileID: 1167556898}
   m_Layer: 0
   m_Name: GameManager
   m_TagString: Untagged
@@ -971,7 +971,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
   _componentIndexCache: 255
-  _addedNetworkObject: {fileID: 1167556896}
+  _addedNetworkObject: {fileID: 1167556898}
   _networkObjectCache: {fileID: 0}
   team1Score: 0
   team2Score: 0
@@ -991,7 +991,22 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1167556896
+--- !u!114 &1167556897
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1167556893}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b0ac403b4deabdc4d8f72960c832e7c9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GameStateController
+  _componentIndexCache: 255
+  _addedNetworkObject: {fileID: 1167556898}
+  _networkObjectCache: {fileID: 0}
+--- !u!114 &1167556898
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -1042,27 +1057,12 @@ MonoBehaviour:
   <PrefabId>k__BackingField: 65535
   <SpawnableCollectionId>k__BackingField: 0
   <AssetPathHash>k__BackingField: 0
-  SceneId: 4291741623
+  SceneId: 3823103421
   SerializedTransformProperties:
     Position: {x: 0, y: 0, z: 0}
     Rotation: {x: 0, y: 0, z: 0, w: 0}
     Scale: {x: 0, y: 0, z: 0}
     IsValid: 0
---- !u!114 &1167556897
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1167556893}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b0ac403b4deabdc4d8f72960c832e7c9, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::GameStateController
-  _componentIndexCache: 255
-  _addedNetworkObject: {fileID: 1167556896}
-  _networkObjectCache: {fileID: 0}
 --- !u!1 &1354576696
 GameObject:
   m_ObjectHideFlags: 0
@@ -1134,6 +1134,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::QuizUIController
   _questionSetupScript: {fileID: 1354576698}
   testStartNetwork: {fileID: 1449989838}
+  _answerButtonScripts:
+  - {fileID: 1158427918}
+  - {fileID: 934899141}
+  - {fileID: 245677022}
+  - {fileID: 258072215}
+  - {fileID: 642421154}
   _progressBarUI: {fileID: 516907285}
 --- !u!114 &1354576700
 MonoBehaviour:

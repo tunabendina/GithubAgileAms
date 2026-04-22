@@ -12,7 +12,7 @@ public class QuizUIController : MonoBehaviour
 
     [SerializeField] private TestStart testStartNetwork; // Drag your TestStart script here in the Inspector!
 
-    private List<AnswerButton> _answerButtonScripts;
+    [SerializeField] private List<AnswerButton> _answerButtonScripts;
     private ProgressBar _progressBar;
     private Image _correctCheckMark;
     private Image _incorrectXMark;
@@ -61,22 +61,40 @@ public class QuizUIController : MonoBehaviour
         _startButton.clicked += GameManager._instance.StartGame;
 
 
+        uiButtons = new List<Button>
+        {
+            _root.Q<Button>("AButton"),
+            _root.Q<Button>("BButton"),
+            _root.Q<Button>("CButton"),
+            _root.Q<Button>("DButton"),
+            _root.Q<Button>("EButton")
+        };
+
+
+        for (int i = 0; i < _answerButtonScripts.Count && i < uiButtons.Count; i++)
+        {
+            if (_answerButtonScripts[i] != null && uiButtons[i] != null)
+            {
+                _answerButtonScripts[i].Initialize(uiButtons[i]);
+            }
+        }
+
         // Example: A label you can put at the top of the screen to say "Room Code: XXXXXX"
         _codeDisplayLabel = _root.Q<Label>("RoomCodeLabel");
         if (_codeDisplayLabel != null)
             _codeDisplayLabel.text = "";
 
         var starter = FindFirstObjectByType<TestStart>();
-        _hostButton.clicked += () => testStartNetwork.StartHost();
         _hostButton.clicked += () =>
         {
             _startButton.style.display = DisplayStyle.Flex;
             starter.StartHost(); // Starts the Relay cloud setup!
         };
 
-        _joinButton.clicked += OnJoinClicked;
+
         _joinButton.clicked += () =>
         {
+            _joinButton.clicked += OnJoinClicked;
             //_startButton.style.display = DisplayStyle.None;
 
             //string joinCode = _joinCodeInputField != null ? _joinCodeInputField.value : "";
@@ -110,22 +128,6 @@ public class QuizUIController : MonoBehaviour
             _questionSetupScript.Initialize(_questionLabel);
         }
 
-        uiButtons = new List<Button>
-        {
-            _root.Q<Button>("AButton"),
-            _root.Q<Button>("BButton"),
-            _root.Q<Button>("CButton"),
-            _root.Q<Button>("DButton"),
-            _root.Q<Button>("EButton")
-        };
-
-        for (int i = 0; i < _answerButtonScripts.Count && i < uiButtons.Count; i++)
-        {
-            if (_answerButtonScripts[i] != null && uiButtons[i] != null)
-            {
-                _answerButtonScripts[i].Initialize(uiButtons[i]);
-            }
-        }
 
         _correctCheckMark = _root.Q<Image>("CorrectImage");
         _incorrectXMark = _root.Q<Image>("WrongImage");
@@ -220,6 +222,7 @@ public class QuizUIController : MonoBehaviour
     public void ShowGameScreen()
     {
         _gameScreen.style.display = DisplayStyle.Flex;
+      
     }
 
     public void HideAllScreens()
