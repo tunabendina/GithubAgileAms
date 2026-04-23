@@ -128,3 +128,10 @@ ModelImporter:
   userData: 
   assetBundleName: 
   assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 333790
+  packageName: Stylized Castle Ruins
+  packageVersion: 1.0
+  assetPath: Assets/AssetPacks/SwitchboardStudios/Art/Meshes/Cylinder.fbx
+  uploadId: 790042
